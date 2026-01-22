@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | GreenLeaf Dispensary</title>
+    <meta name="description" content="Your shopping cart at GreenLeaf Dispensary">
+    
+    <!-- Same head content as index.html -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Same age verification and loading screens as index.html -->
+    <div id="ageVerification" class="age-modal">
+        <!-- Same as index.html -->
+    </div>
+
+    <div id="loadingScreen" class="loading-screen">
+        <!-- Same as index.html -->
+    </div>
+
+    <!-- Same navigation as index.html -->
+    <nav class="navbar">
+        <!-- Copy navigation from index.html -->
+    </nav>
+
+    <!-- Cart Header -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Shopping Cart</h1>
+            <p>Review your items before checkout</p>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="cart-page">
+        <div class="container">
+            <div class="cart-container">
+                <div class="cart-items">
+                    <!-- Cart items will be loaded by JavaScript -->
+                </div>
+                
+                <div class="cart-summary">
+                    <!-- Order summary will be loaded by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Continue Shopping -->
+            <div class="cart-actions">
+                <a href="products.html" class="btn-outline">
+                    <i class="fas fa-arrow-left"></i> Continue Shopping
+                </a>
+                <button class="btn" onclick="checkout()">
+                    <i class="fas fa-lock"></i> Proceed to Checkout
+                </button>
+            </div>
+            
+            <!-- Shipping Info -->
+            <div class="shipping-info">
+                <h3><i class="fas fa-shipping-fast"></i> Shipping Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <i class="fas fa-box"></i>
+                        <h4>Discreet Packaging</h4>
+                        <p>All orders are shipped in plain, unmarked packaging for your privacy.</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <h4>Fast Delivery</h4>
+                        <p>Most orders ship within 24 hours and arrive in 2-3 business days.</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Secure Checkout</h4>
+                        <p>Your payment information is encrypted and secure.</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-undo"></i>
+                        <h4>Easy Returns</h4>
+                        <p>30-day return policy on unopened accessories.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Same footer as index.html -->
+    <footer class="footer">
+        <!-- Copy footer from index.html -->
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Initialize cart page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cart is already initialized by main script
+            // Add any cart-specific initialization here
+            
+            // Update page title with cart count
+            const cart = GreenLeafApp.cart();
+            if (cart.length > 0) {
+                const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+                document.title = `Cart (${cartCount} items) | GreenLeaf Dispensary`;
+            }
+        });
+        
+        // Checkout function
+        function checkout() {
+            GreenLeafApp.checkout();
+        }
+    </script>
+</body>
+</html>

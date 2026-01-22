@@ -3,133 +3,444 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GreenLeaf Dispensary | Premium Cannabis</title>
+    <title>GreenLeaf Dispensary | Premium Cannabis Products</title>
+    <meta name="description" content="Premium cannabis dispensary offering lab-tested cannabis products, edibles, and accessories.">
+    <meta name="keywords" content="cannabis, dispensary, weed, marijuana, edibles, CBD, THC">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="GreenLeaf Dispensary | Premium Cannabis">
+    <meta property="og:description" content="Discover premium cannabis products, lab-tested for quality and safety.">
+    <meta property="og:image" content="https://my-weed-shop.vercel.app/images/og-image.jpg">
+    <meta property="og:url" content="https://my-weed-shop.vercel.app">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <!-- Cart Notification -->
+    <div id="cartNotification" class="cart-notification">
+        <span>Product added to cart!</span>
+        <button class="close-notification">&times;</button>
+    </div>
 </head>
 <body>
+    <!-- Age Verification Modal -->
+    <div id="ageVerification" class="age-modal">
+        <div class="age-modal-content">
+            <div class="age-icon">
+                <i class="fas fa-cannabis"></i>
+            </div>
+            <h2>Age Verification</h2>
+            <p>You must be 21 years or older to enter this website. By entering, you agree to our Terms of Service and Privacy Policy.</p>
+            <div class="age-buttons">
+                <button id="confirmAge" class="btn">I am 21 or older</button>
+                <button id="declineAge" class="btn-outline">I am under 21</button>
+            </div>
+            <p class="disclaimer-note">This website is for portfolio demonstration purposes only.</p>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader">
+            <div class="leaf-loader">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <p>Loading GreenLeaf...</p>
+        </div>
+    </div>
+
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
-            <a href="index.html" class="logo">GreenLeaf</a>
-            <button class="menu-toggle" id="menuToggle">
-                <i class="fas fa-bars"></i>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="products.html">Products</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>GreenLeaf</span>
+            </a>
+            
+            <div class="nav-center">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li class="dropdown">
+                        <a href="products.html"><i class="fas fa-cannabis"></i> Products <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="products.html?category=flowers"><i class="fas fa-spa"></i> Flowers</a>
+                            <a href="products.html?category=edibles"><i class="fas fa-cookie-bite"></i> Edibles</a>
+                            <a href="products.html?category=concentrates"><i class="fas fa-vial"></i> Concentrates</a>
+                            <a href="products.html?category=accessories"><i class="fas fa-tools"></i> Accessories</a>
+                        </div>
+                    </li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-right">
+                <div class="search-container">
+                    <button class="search-toggle" id="searchToggle">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="search-box" id="searchBox">
+                        <input type="text" placeholder="Search products..." id="searchInput">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <a href="cart.html" class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section with Parallax -->
     <header class="hero">
+        <div class="hero-bg"></div>
         <div class="container">
-            <div class="hero-content">
-                <h1>Premium Cannabis Products</h1>
-                <p>Discover the finest selection of cannabis strains, edibles, and accessories. Lab-tested, quality guaranteed.</p>
-                <a href="products.html" class="btn">View Products</a>
+            <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+                <h1 class="hero-title">Experience Premium Cannabis</h1>
+                <p class="hero-subtitle">Lab-tested, quality guaranteed cannabis products delivered to your door.</p>
+                <div class="hero-buttons">
+                    <a href="products.html" class="btn btn-hero">
+                        <i class="fas fa-shopping-bag"></i> Shop Now
+                    </a>
+                    <a href="#featured" class="btn-outline btn-hero">
+                        <i class="fas fa-star"></i> Featured
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>8+</h3>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="stat">
+                        <h3>500+</h3>
+                        <p>Products</p>
+                    </div>
+                    <div class="stat">
+                        <h3>10k+</h3>
+                        <p>Happy Customers</p>
+                    </div>
+                </div>
             </div>
-            <div class="hero-image">
-                <!-- Image placeholder - you should add actual images -->
-                <div class="image-placeholder">
+            <div class="hero-image" data-aos="fade-left" data-aos-duration="1000">
+                <div class="floating-product">
                     <i class="fas fa-cannabis"></i>
                 </div>
             </div>
         </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
     </header>
 
+    <!-- Trust Badges -->
+    <section class="trust-badges">
+        <div class="container">
+            <div class="badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>Lab Tested</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-truck"></i>
+                <span>Discreet Delivery</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-leaf"></i>
+                <span>Organic</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-award"></i>
+                <span>Award Winning</span>
+            </div>
+        </div>
+    </section>
+
     <!-- Featured Products -->
-    <section class="featured-products">
+    <section id="featured" class="featured-products">
         <div class="container">
-            <h2>Featured Products</h2>
+            <div class="section-header" data-aos="fade-up">
+                <h2>Featured Products</h2>
+                <p>Our most popular premium selections</p>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="products-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="flowers">Flowers</button>
+                <button class="filter-btn" data-filter="edibles">Edibles</button>
+                <button class="filter-btn" data-filter="concentrates">Concentrates</button>
+            </div>
+            
             <div class="products-grid">
-                <div class="product-card">
-                    <div class="product-image">
-                        <i class="fas fa-leaf"></i>
-                    </div>
-                    <h3>Indica Blend</h3>
-                    <p>Relaxing and calming strain perfect for evening use.</p>
-                    <span class="price">$45 - $120</span>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        <i class="fas fa-fire"></i>
-                    </div>
-                    <h3>Sativa Premium</h3>
-                    <p>Energetic and uplifting strain for daytime use.</p>
-                    <span class="price">$50 - $130</span>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h3>Hybrid Special</h3>
-                    <p>Balanced blend offering the best of both worlds.</p>
-                    <span class="price">$55 - $140</span>
-                </div>
+                <!-- Product cards will be populated by JavaScript -->
+            </div>
+            
+            <div class="view-all" data-aos="fade-up">
+                <a href="products.html" class="btn">
+                    <i class="fas fa-eye"></i> View All Products
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- About Preview -->
-    <section class="about-preview">
+    <!-- Interactive Strain Guide -->
+    <section class="strain-guide">
         <div class="container">
-            <div class="about-content">
-                <h2>Our Commitment to Quality</h2>
-                <p>At GreenLeaf, we source only the finest cannabis from trusted growers. All products undergo rigorous lab testing for potency and purity.</p>
-                <ul class="features-list">
-                    <li><i class="fas fa-check-circle"></i> Lab-tested for quality & safety</li>
-                    <li><i class="fas fa-check-circle"></i> Sustainably sourced</li>
-                    <li><i class="fas fa-check-circle"></i> Expert staff guidance</li>
-                    <li><i class="fas fa-check-circle"></i> Discreet packaging & delivery</li>
-                </ul>
-                <a href="about.html" class="btn-outline">Learn More</a>
+            <div class="section-header" data-aos="fade-up">
+                <h2>Strain Guide</h2>
+                <p>Find the perfect strain for your needs</p>
+                <div class="section-line"></div>
             </div>
-            <div class="about-image">
-                <div class="image-placeholder">
-                    <i class="fas fa-seedling"></i>
+            
+            <div class="strain-types">
+                <div class="strain-type" data-aos="fade-right">
+                    <div class="strain-icon indica">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3>Indica</h3>
+                    <p>Relaxing, calming effects. Best for evening use and relaxation.</p>
+                    <a href="products.html?type=indica" class="strain-link">View Indica Strains →</a>
+                </div>
+                
+                <div class="strain-type" data-aos="fade-up">
+                    <div class="strain-icon sativa">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Sativa</h3>
+                    <p>Energetic, uplifting effects. Great for daytime creativity.</p>
+                    <a href="products.html?type=sativa" class="strain-link">View Sativa Strains →</a>
+                </div>
+                
+                <div class="strain-type" data-aos="fade-left">
+                    <div class="strain-icon hybrid">
+                        <i class="fas fa-adjust"></i>
+                    </div>
+                    <h3>Hybrid</h3>
+                    <p>Balanced effects. Combines the best of both worlds.</p>
+                    <a href="products.html?type=hybrid" class="strain-link">View Hybrid Strains →</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Testimonials Carousel -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Customer Reviews</h2>
+                <p>What our customers are saying</p>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="testimonial-carousel">
+                <button class="carousel-btn prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="testimonial-track">
+                    <div class="testimonial-slide active">
+                        <div class="testimonial-content">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p>"The quality is exceptional! Their Blue Dream strain is the best I've ever tried."</p>
+                            <div class="customer">
+                                <div class="customer-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="customer-info">
+                                    <h4>Alex Johnson</h4>
+                                    <span>Verified Buyer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-slide">
+                        <div class="testimonial-content">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p>"Fast, discreet delivery and excellent customer service. Will definitely order again!"</p>
+                            <div class="customer">
+                                <div class="customer-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="customer-info">
+                                    <h4>Sarah M.</h4>
+                                    <span>Verified Buyer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-slide">
+                        <div class="testimonial-content">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p>"The lab reports give me confidence in what I'm buying. Quality is consistently excellent."</p>
+                            <div class="customer">
+                                <div class="customer-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="customer-info">
+                                    <h4>Michael T.</h4>
+                                    <span>Verified Buyer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-btn next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <div class="carousel-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Subscription -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content" data-aos="zoom-in">
+                <h2>Stay Updated</h2>
+                <p>Subscribe to our newsletter for exclusive deals, new arrivals, and cannabis education.</p>
+                <form id="newsletterForm" class="newsletter-form">
+                    <div class="form-group">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn">
+                            <i class="fas fa-paper-plane"></i> Subscribe
+                        </button>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" id="newsletterConsent" required>
+                        <label for="newsletterConsent">I agree to receive marketing emails (must be 21+)</label>
+                    </div>
+                </form>
+                <p class="form-success" id="newsletterSuccess">Thank you for subscribing!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-section">
-                    <h3>GreenLeaf Dispensary</h3>
-                    <p>Providing premium cannabis products since 2015. Always lab-tested, always quality.</p>
+                <div class="footer-section" data-aos="fade-up">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>GreenLeaf</span>
+                    </div>
+                    <p class="footer-description">Providing premium, lab-tested cannabis products since 2015.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
                 </div>
-                <div class="footer-section">
+                
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="100">
                     <h4>Quick Links</h4>
                     <ul>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About</a></li>
+                        <li><a href="about.html">About Us</a></li>
                         <li><a href="products.html">Products</a></li>
                         <li><a href="contact.html">Contact</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
                     </ul>
                 </div>
-                <div class="footer-section">
+                
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="200">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="products.html?category=flowers">Flowers</a></li>
+                        <li><a href="products.html?category=edibles">Edibles</a></li>
+                        <li><a href="products.html?category=concentrates">Concentrates</a></li>
+                        <li><a href="products.html?category=accessories">Accessories</a></li>
+                        <li><a href="products.html?type=indica">Indica Strains</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section" data-aos="fade-up" data-aos-delay="300">
                     <h4>Contact Info</h4>
-                    <p><i class="fas fa-map-marker-alt"></i> 123 Green Street, Portland, OR</p>
-                    <p><i class="fas fa-phone"></i> (503) 555-0123</p>
-                    <p><i class="fas fa-envelope"></i> info@greenleafdispensary.com</p>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Green Street, Portland, OR 97201</p>
+                        <p><i class="fas fa-phone"></i> (503) 555-0123</p>
+                        <p><i class="fas fa-envelope"></i> info@greenleafdispensary.com</p>
+                        <p><i class="fas fa-clock"></i> Mon-Sat: 9AM-9PM, Sun: 10AM-8PM</p>
+                    </div>
                 </div>
             </div>
+            
             <div class="footer-bottom">
-                <p>&copy; 2023 GreenLeaf Dispensary. For portfolio demonstration only. Must be 21+ to purchase.</p>
-                <p class="disclaimer">This website is for portfolio purposes only and does not represent an actual business.</p>
+                <div class="footer-legal">
+                    <p>&copy; 2023 GreenLeaf Dispensary. All rights reserved.</p>
+                    <div class="legal-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Accessibility</a>
+                    </div>
+                </div>
+                <div class="footer-disclaimer">
+                    <p><strong>Disclaimer:</strong> This website is for portfolio demonstration purposes only. Must be 21+ to purchase cannabis products. These statements have not been evaluated by the FDA.</p>
+                    <div class="age-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>For use only by adults 21 years of age and older.</span>
+                    </div>
+                </div>
             </div>
         </div>
+        
+        <!-- Back to Top Button -->
+        <button id="backToTop" class="back-to-top">
+            <i class="fas fa-chevron-up"></i>
+        </button>
     </footer>
 
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script src="script.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+    </script>
 </body>
 </html>
