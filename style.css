@@ -1183,3 +1183,115 @@
         margin-bottom: 0.5rem;
     }
 }
+/* Add this to the BOTTOM of your style.css */
+
+/* Mobile Viewport Fix */
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+    
+    h1 {
+        font-size: 1.8rem !important;
+    }
+    
+    h2 {
+        font-size: 1.5rem !important;
+    }
+    
+    .container {
+        width: 100% !important;
+        padding: 0 10px !important;
+        margin: 0 auto !important;
+    }
+    
+    /* Fix hero on mobile */
+    .hero {
+        padding: 2rem 0 !important;
+        min-height: auto !important;
+    }
+    
+    .hero-title {
+        font-size: 2rem !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        gap: 0.5rem !important;
+    }
+    
+    .btn-hero {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Fix product grid on mobile */
+    .products-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+        margin: 0 !important;
+    }
+    
+    .product-card {
+        margin: 0 !important;
+        width: 100% !important;
+    }
+    
+    /* Fix strain guide */
+    .strain-types {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Fix testimonials */
+    .testimonial-content {
+        padding: 1.5rem !important;
+    }
+    
+    /* Fix footer */
+    .footer-content {
+        grid-template-columns: 1fr !important;
+        text-align: center;
+    }
+    
+    .footer-section {
+        margin-bottom: 2rem;
+    }
+    
+    /* Fix cart */
+    .cart-container {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .cart-item {
+        padding: 1rem 0 !important;
+    }
+}
+
+/* Tablet fixes */
+@media (max-width: 768px) {
+    .hero-stats {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2rem;
+    }
+    
+    .trust-badges .container {
+        justify-content: center;
+        gap: 1.5rem;
+    }
+    
+    .badge {
+        min-width: 120px;
+    }
+}
+
+/* Prevent overflow */
+* {
+    max-width: 100%;
+}
+
+img, video, iframe {
+    max-width: 100%;
+    height: auto;
+}

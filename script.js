@@ -1,3 +1,39 @@
+// Add this at the top of your script.js
+document.addEventListener('DOMContentLoaded', function() {
+    // Check if age is verified in this session
+    if (sessionStorage.getItem('age_verified')) {
+        // Hide loading screen immediately
+        hideLoadingScreen();
+    } else {
+        // Show age verification
+        const ageModal = document.getElementById('ageVerification');
+        if (ageModal) {
+            ageModal.style.display = 'flex';
+        }
+    }
+    
+    // Initialize rest of app
+    setTimeout(function() {
+        GreenLeafApp.init();
+    }, 100);
+});
+
+// Updated hideLoadingScreen function
+function hideLoadingScreen() {
+    const loadingScreen = document.getElementById('loadingScreen');
+    if (loadingScreen) {
+        loadingScreen.style.transition = 'opacity 0.3s ease';
+        loadingScreen.style.opacity = '0';
+        setTimeout(() => {
+            loadingScreen.style.display = 'none';
+            // Show all content
+            document.querySelectorAll('body > *:not(.age-modal):not(.navbar)').forEach(el => {
+                el.style.opacity = '1';
+                el.style.transition = 'opacity 0.3s ease';
+            });
+        }, 300);
+    }
+}
 // Main Application Module
 const GreenLeafApp = (function() {
     // Cart data structure
@@ -155,26 +191,42 @@ const GreenLeafApp = (function() {
         setupScrollAnimations();
     }
     
-    // Age verification
-    function showAgeVerification() {
-        const modal = document.getElementById('ageVerification');
-        if (modal) {
+   // Age verification with sessionStorage instead of localStorage
+function showAgeVerification() {
+    const modal = document.getElementById('ageVerification');
+    if (modal) {
+        // Use sessionStorage which only lasts for the session
+        if (!sessionStorage.getItem('age_verified')) {
             modal.style.display = 'flex';
             
             document.getElementById('confirmAge').addEventListener('click', () => {
-                localStorage.setItem('age_verified', 'true');
-                modal.style.opacity = '0';
-                setTimeout(() => {
-                    modal.style.display = 'none';
-                    hideLoadingScreen();
-                }, 300);
+                // Store in sessionStorage instead of localStorage
+                sessionStorage.setItem('age_verified', 'true');
+                hideAgeModal();
+                hideLoadingScreen();
             });
             
             document.getElementById('declineAge').addEventListener('click', () => {
-                window.location.href = 'https://www.google.com';
+                // Redirect to a safe page
+                window.location.href = 'https://www.samhsa.gov/';
             });
+        } else {
+            // Already verified in this session
+            hideAgeModal();
+            hideLoadingScreen();
         }
     }
+}
+
+function hideAgeModal() {
+    const modal = document.getElementById('ageVerification');
+    if (modal) {
+        modal.style.opacity = '0';
+        setTimeout(() => {
+            modal.style.display = 'none';
+        }, 300);
+    }
+}
     
     // Loading screen
     function hideLoadingScreen() {
@@ -627,7 +679,31 @@ const GreenLeafApp = (function() {
             });
         });
     }
+    // Add this to hide loading screen properly
+function hideLoadingScreen() {
+    const loadingScreen = document.getElementById('loadingScreen');
+    if (loadingScreen) {
+        loadingScreen.style.opacity = '0';
+        setTimeout(() => {
+            loadingScreen.style.display = 'none';
+            document.body.classList.add('loaded');
+        }, 500);
+    }
+}
+
+// Initialize on DOMContentLoaded
+document.addEventListener('DOMContentLoaded', function() {
+    // Show age verification if needed
+    showAgeVerification();
     
+    // If already verified, hide loading immediately
+    if (sessionStorage.getItem('age_verified')) {
+        hideLoadingScreen();
+    }
+    
+    // Rest of your initialization...
+    GreenLeafApp.init();
+});
     // Public API
     return {
         init: init,
