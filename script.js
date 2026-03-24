@@ -1,81 +1,51 @@
 // ========================================
-// GREENLEAF KE - COMPLETE JAVASCRIPT
-// Kenyan Edition with M-Pesa Integration
-// FIXED: Age verification buttons now work
+// GREENLEAF KE - COMPLETE CANNABIS E-COMMERCE
+// Full Product Database | All Strains | M-Pesa Integration
 // ========================================
 
 // Wait for DOM to be fully loaded
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('DOM Loaded - Initializing GreenLeaf KE');
-    
-    // Check age verification
+    console.log('🌿 GreenLeaf KE - Fully Loaded');
     checkAgeVerification();
-    
-    // Initialize the app
-    setTimeout(function() {
-        GreenLeafApp.init();
-    }, 100);
+    setTimeout(() => GreenLeafApp.init(), 100);
 });
 
 // Age verification function
 function checkAgeVerification() {
     const ageModal = document.getElementById('ageVerification');
-    const loadingScreen = document.getElementById('loadingScreen');
-    
-    // Check if age is already verified in this session
     if (sessionStorage.getItem('age_verified') === 'true') {
-        console.log('Age already verified');
         if (ageModal) ageModal.style.display = 'none';
-        if (loadingScreen) hideLoadingScreen();
+        hideLoadingScreen();
         return true;
     }
     
-    // Show age modal
     if (ageModal) {
-        console.log('Showing age verification modal');
         ageModal.style.display = 'flex';
-        
-        // Get buttons
         const confirmBtn = document.getElementById('confirmAge');
         const declineBtn = document.getElementById('declineAge');
         
-        // Set up confirm button
         if (confirmBtn) {
-            // Remove any existing listeners
             const newConfirmBtn = confirmBtn.cloneNode(true);
             confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
-            
-            newConfirmBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                console.log('Confirm button clicked - Age verified');
+            newConfirmBtn.addEventListener('click', () => {
                 sessionStorage.setItem('age_verified', 'true');
-                
-                // Hide modal with animation
-                if (ageModal) {
-                    ageModal.style.opacity = '0';
-                    setTimeout(() => {
-                        ageModal.style.display = 'none';
-                        hideLoadingScreen();
-                        // Re-initialize app after verification
-                        GreenLeafApp.init();
-                    }, 300);
-                }
+                ageModal.style.opacity = '0';
+                setTimeout(() => {
+                    ageModal.style.display = 'none';
+                    hideLoadingScreen();
+                    GreenLeafApp.init();
+                }, 300);
             });
         }
         
-        // Set up decline button
         if (declineBtn) {
             const newDeclineBtn = declineBtn.cloneNode(true);
             declineBtn.parentNode.replaceChild(newDeclineBtn, declineBtn);
-            
-            newDeclineBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                console.log('Decline button clicked - Redirecting');
+            newDeclineBtn.addEventListener('click', () => {
                 window.location.href = 'https://www.samhsa.gov/';
             });
         }
     }
-    
     return false;
 }
 
@@ -92,90 +62,232 @@ function hideLoadingScreen() {
 
 // Main Application Module
 const GreenLeafApp = (function() {
-    // Cart data structure
+    // Cart data
     let cart = JSON.parse(localStorage.getItem('greenleaf_cart_ke')) || [];
     
-    // Product Database with KES Prices
+    // ========== COMPLETE PRODUCT DATABASE ==========
     const products = [
+        // ===== INDICA STRAINS =====
         {
-            id: 1, name: "Blue Dream 🌊", category: "flowers", type: "hybrid",
-            price: 5500, rating: 4.8,
-            description: "Sativa-dominant hybrid with sweet berry aroma.",
-            shengDesc: "Hii ni moto! Ukivuta utajua maana ya kuelea.",
-            image: "fas fa-cannabis", badge: "Popular 🔥",
-            thc: "18-24%", cbd: "0.1%"
+            id: 1, name: "Northern Lights 🌙", category: "flowers", type: "indica",
+            price: 6500, rating: 4.9, thc: "18-22%", cbd: "0.3%",
+            description: "Legendary pure indica with relaxing full-body effects. Sweet, spicy aroma.",
+            shengDesc: "Umelala vibaya? Hii itakufanya usingizi uwe tamu kama mtoto.",
+            image: "fas fa-moon", badge: "Best Seller 🔥", effects: ["Relaxed", "Sleepy", "Happy"],
+            flavors: ["Sweet", "Spicy", "Earthy"], labTested: true
         },
         {
-            id: 2, name: "OG Kush 💪", category: "flowers", type: "hybrid",
-            price: 6000, rating: 4.9,
-            description: "Classic strain with earthy pine and sour lemon scent.",
+            id: 2, name: "Granddaddy Purple 💜", category: "flowers", type: "indica",
+            price: 7000, rating: 4.8, thc: "20-24%", cbd: "0.2%",
+            description: "Famous purple strain with grape and berry flavors. Perfect for evening relaxation.",
+            shengDesc: "Hii ni kwa wale wanataka kusota vizuri. Grape flavor iko poa!",
+            image: "fas fa-cannabis", badge: "Premium 👑", effects: ["Relaxed", "Euphoric", "Sleepy"],
+            flavors: ["Grape", "Berry", "Sweet"], labTested: true
+        },
+        {
+            id: 3, name: "Bubba Kush 🍪", category: "flowers", type: "indica",
+            price: 6200, rating: 4.7, thc: "19-23%", cbd: "0.2%",
+            description: "Heavy-hitting indica with chocolate and coffee notes. Deep relaxation.",
+            shengDesc: "Kama unataka kusota heavy, hii ndio solution. Chocolate flavor!",
+            image: "fas fa-leaf", badge: "Popular 💚", effects: ["Relaxed", "Hungry", "Sleepy"],
+            flavors: ["Chocolate", "Coffee", "Earthy"], labTested: true
+        },
+        {
+            id: 4, name: "Purple Kush 💜", category: "flowers", type: "indica",
+            price: 6800, rating: 4.8, thc: "17-22%", cbd: "0.3%",
+            description: "Sweet, earthy indica with powerful body effects. California classic.",
+            shengDesc: "Hii strain ni moto! Body high iko next level.",
+            image: "fas fa-cannabis", badge: "Top Rated ⭐", effects: ["Relaxed", "Calm", "Happy"],
+            flavors: ["Sweet", "Earthy", "Berry"], labTested: true
+        },
+        {
+            id: 5, name: "Afghan Kush 🏔️", category: "flowers", type: "indica",
+            price: 5900, rating: 4.6, thc: "20-25%", cbd: "0.1%",
+            description: "Pure indica from the mountains of Afghanistan. Earthy, pine aroma.",
+            shengDesc: "Original kush from the mountains. Pure quality!",
+            image: "fas fa-mountain", badge: "Classic", effects: ["Relaxed", "Sedated", "Happy"],
+            flavors: ["Earthy", "Pine", "Spicy"], labTested: true
+        },
+        
+        // ===== SATIVA STRAINS =====
+        {
+            id: 6, name: "Sour Diesel ⛽", category: "flowers", type: "sativa",
+            price: 5800, rating: 4.9, thc: "20-25%", cbd: "0.1%",
+            description: "Fast-acting sativa with diesel-like aroma. Energizing and creative.",
+            shengDesc: "Unataka energy ya kazi? Hii itakupa moto wa kutosha!",
+            image: "fas fa-fire", badge: "Best Seller 🔥", effects: ["Energetic", "Creative", "Uplifted"],
+            flavors: ["Diesel", "Pungent", "Citrus"], labTested: true
+        },
+        {
+            id: 7, name: "Green Crack 💚", category: "flowers", type: "sativa",
+            price: 5500, rating: 4.7, thc: "18-22%", cbd: "0.1%",
+            description: "Mango-flavored sativa with intense energy and focus. Great for daytime.",
+            shengDesc: "Green Crack inakupa energy ya kufanya kazi nzima!",
+            image: "fas fa-leaf", badge: "Energy Boost ⚡", effects: ["Energetic", "Focused", "Happy"],
+            flavors: ["Mango", "Citrus", "Sweet"], labTested: true
+        },
+        {
+            id: 8, name: "Jack Herer 🌟", category: "flowers", type: "sativa",
+            price: 7200, rating: 4.9, thc: "18-23%", cbd: "0.2%",
+            description: "Award-winning sativa with clear-headed, creative effects. Spicy, pine aroma.",
+            shengDesc: "Creative vibes only! Perfect for artists and musicians.",
+            image: "fas fa-star", badge: "Award Winner 🏆", effects: ["Creative", "Focused", "Happy"],
+            flavors: ["Pine", "Spicy", "Citrus"], labTested: true
+        },
+        {
+            id: 9, name: "Durban Poison ☠️", category: "flowers", type: "sativa",
+            price: 6400, rating: 4.8, thc: "19-24%", cbd: "0.1%",
+            description: "Pure sativa from South Africa. Sweet, earthy aroma with uplifting effects.",
+            shengDesc: "African original! Pure energy and focus.",
+            image: "fas fa-cannabis", badge: "African Pride 🌍", effects: ["Energetic", "Uplifted", "Focused"],
+            flavors: ["Sweet", "Earthy", "Pine"], labTested: true
+        },
+        {
+            id: 10, name: "Strawberry Cough 🍓", category: "flowers", type: "sativa",
+            price: 6200, rating: 4.7, thc: "17-21%", cbd: "0.2%",
+            description: "Sweet strawberry-flavored sativa with euphoric, social effects.",
+            shengDesc: "Strawberry flavor iko tamu! Social vibes tu.",
+            image: "fas fa-cannabis", badge: "Flavor King 👑", effects: ["Euphoric", "Social", "Creative"],
+            flavors: ["Strawberry", "Sweet", "Berry"], labTested: true
+        },
+        
+        // ===== HYBRID STRAINS =====
+        {
+            id: 11, name: "Blue Dream 🌊", category: "flowers", type: "hybrid",
+            price: 5500, rating: 4.9, thc: "18-24%", cbd: "0.2%",
+            description: "Balanced hybrid with sweet berry aroma. Perfect for any time of day.",
+            shengDesc: "Hii ni moto! Balance ya mind and body iko poa.",
+            image: "fas fa-cannabis", badge: "Popular 🔥", effects: ["Relaxed", "Creative", "Happy"],
+            flavors: ["Berry", "Sweet", "Blueberry"], labTested: true
+        },
+        {
+            id: 12, name: "OG Kush 💪", category: "flowers", type: "hybrid",
+            price: 6000, rating: 4.9, thc: "19-26%", cbd: "0.2%",
+            description: "Classic strain with earthy pine and sour lemon scent. Heavy effects.",
             shengDesc: "Kama unataka kusota vibaya, hii ndio solution.",
-            image: "fas fa-leaf", badge: "Premium 👑",
-            thc: "19-26%", cbd: "0.2%"
+            image: "fas fa-leaf", badge: "Premium 👑", effects: ["Relaxed", "Euphoric", "Sleepy"],
+            flavors: ["Pine", "Lemon", "Earthy"], labTested: true
         },
         {
-            id: 3, name: "Sour Diesel ⛽", category: "flowers", type: "sativa",
-            price: 5000, rating: 4.7,
-            description: "Fast-acting sativa with energizing effects.",
-            shengDesc: "Unataka kufanya kazi? Hii itakupa moto wa kutosha.",
-            image: "fas fa-fire", badge: "Best Seller 💚",
-            thc: "20-25%", cbd: "0.1%"
+            id: 13, name: "Pineapple Express 🍍", category: "flowers", type: "hybrid",
+            price: 5800, rating: 4.8, thc: "18-22%", cbd: "0.2%",
+            description: "Tropical flavors with balanced effects. Made famous by the movie.",
+            shengDesc: "Fresh kama mananasi. Utapenda taste na effects!",
+            image: "fas fa-cannabis", badge: "Movie Star 🎬", effects: ["Happy", "Energetic", "Creative"],
+            flavors: ["Pineapple", "Sweet", "Tropical"], labTested: true
         },
         {
-            id: 4, name: "Northern Lights 🌙", category: "flowers", type: "indica",
-            price: 6500, rating: 4.6,
-            description: "Pure indica with relaxing full-body effects.",
-            shengDesc: "Umelala vibaya? Hii itakufanya usingizi uwe tamu.",
-            image: "fas fa-moon", badge: "Award Winner 🏆",
-            thc: "16-21%", cbd: "0.3%"
+            id: 14, name: "Wedding Cake 🎂", category: "flowers", type: "hybrid",
+            price: 7200, rating: 4.9, thc: "20-25%", cbd: "0.1%",
+            description: "Sweet, creamy hybrid with potent effects. Vanilla and pepper notes.",
+            shengDesc: "Sweet like cake! Effects ikaa heavy poa.",
+            image: "fas fa-cake-candles", badge: "Luxury ✨", effects: ["Relaxed", "Happy", "Euphoric"],
+            flavors: ["Vanilla", "Sweet", "Pepper"], labTested: true
         },
         {
-            id: 5, name: "Gummy Bears 🍬", category: "edibles", type: "hybrid",
-            price: 3500, rating: 4.5,
-            description: "Mixed fruit flavored gummies, 10mg THC each.",
-            shengDesc: "Vitu vya kula kama pipi, but usidanganyike.",
-            image: "fas fa-cookie-bite", badge: "New 🆕",
-            thc: "100mg", cbd: "10mg"
+            id: 15, name: "Girl Scout Cookies 🍪", category: "flowers", type: "hybrid",
+            price: 7500, rating: 5.0, thc: "21-28%", cbd: "0.1%",
+            description: "Legendary hybrid with sweet, earthy aroma. Potent and long-lasting.",
+            shengDesc: "The GOAT! Hii strain ni legendary. Utarudi tena!",
+            image: "fas fa-cookie-bite", badge: "Legendary 👑", effects: ["Euphoric", "Relaxed", "Creative"],
+            flavors: ["Sweet", "Earthy", "Mint"], labTested: true
+        },
+        
+        // ===== EDIBLES =====
+        {
+            id: 16, name: "Gummy Bears 🍬", category: "edibles", type: "hybrid",
+            price: 3500, rating: 4.6, thc: "100mg", cbd: "10mg",
+            description: "Mixed fruit flavored gummies. 10mg THC per piece. 10 pieces per pack.",
+            shengDesc: "Vitu vya kula kama pipi, but usidanganyike. Start with half!",
+            image: "fas fa-candy-cane", badge: "Best Seller 🔥", effects: ["Relaxed", "Happy", "Sleepy"],
+            flavors: ["Mixed Fruit", "Sweet"], labTested: true
         },
         {
-            id: 6, name: "Live Resin 💎", category: "concentrates", type: "hybrid",
-            price: 7000, rating: 4.9,
-            description: "Full-spectrum extract with rich terpene profile.",
-            shengDesc: "Hii ni kwa wale wanajua. High-end kabisa.",
-            image: "fas fa-vial", badge: "Top Shelf ⭐",
-            thc: "75-85%", cbd: "1-3%"
+            id: 17, name: "Chocolate Brownies 🍫", category: "edibles", type: "indica",
+            price: 4000, rating: 4.7, thc: "125mg", cbd: "5mg",
+            description: "Delicious chocolate brownies. 25mg THC per brownie. 5 pack.",
+            shengDesc: "Unataka kula kitu tamu? Hizi brownies ni moto!",
+            image: "fas fa-cookie-bite", badge: "Yummy 😋", effects: ["Relaxed", "Sleepy", "Hungry"],
+            flavors: ["Chocolate", "Sweet"], labTested: true
         },
         {
-            id: 7, name: "Glass Pipe 🎨", category: "accessories", type: "accessory",
-            price: 4500, rating: 4.4,
-            description: "Hand-blown glass pipe with intricate design.",
-            shengDesc: "Accessory ya kuvutia. Design iko poa.",
-            image: "fas fa-tools", badge: "Limited",
-            thc: "N/A", cbd: "N/A"
+            id: 18, name: "Sour Gummies 🍋", category: "edibles", type: "sativa",
+            price: 3800, rating: 4.5, thc: "100mg", cbd: "5mg",
+            description: "Sour fruit gummies with energizing effects. Perfect for daytime.",
+            shengDesc: "Sour taste, but effects ikaa poa. Energy boost!",
+            image: "fas fa-candy-cane", badge: "New 🆕", effects: ["Energetic", "Creative", "Happy"],
+            flavors: ["Sour", "Citrus"], labTested: true
         },
         {
-            id: 8, name: "Vape Cartridge 💨", category: "concentrates", type: "hybrid",
-            price: 5500, rating: 4.7,
-            description: "510-thread cartridge with premium oil.",
+            id: 19, name: "Caramel Hard Candies 🍯", category: "edibles", type: "hybrid",
+            price: 3200, rating: 4.4, thc: "75mg", cbd: "25mg",
+            description: "Buttery caramel candies. 15mg THC + 5mg CBD each. 5 pack.",
+            shengDesc: "CBD balance inakaa poa. Relaxation without too much high.",
+            image: "fas fa-candy-cane", badge: "CBD Rich 💚", effects: ["Relaxed", "Calm", "Balanced"],
+            flavors: ["Caramel", "Buttery"], labTested: true
+        },
+        
+        // ===== CONCENTRATES =====
+        {
+            id: 20, name: "Live Resin 💎", category: "concentrates", type: "hybrid",
+            price: 7000, rating: 4.9, thc: "75-85%", cbd: "1-3%",
+            description: "Full-spectrum extract with rich terpene profile. High potency.",
+            shengDesc: "Hii ni kwa wale wanajua. High-end kabisa!",
+            image: "fas fa-vial", badge: "Top Shelf ⭐", effects: ["Potent", "Intense", "Long-lasting"],
+            flavors: ["Terpy", "Full-spectrum"], labTested: true
+        },
+        {
+            id: 21, name: "Vape Cartridge 💨", category: "concentrates", type: "hybrid",
+            price: 5500, rating: 4.7, thc: "85-90%", cbd: "0.5%",
+            description: "510-thread cartridge with premium CO2 oil. Discreet and potent.",
             shengDesc: "Unataka kuvuta bila stress? Hii ndio solution.",
-            image: "fas fa-wind", badge: "Portable 📱",
-            thc: "85-90%", cbd: "0.5%"
+            image: "fas fa-wind", badge: "Portable 📱", effects: ["Fast-acting", "Clean", "Potent"],
+            flavors: ["Strain-specific"], labTested: true
         },
         {
-            id: 9, name: "Pineapple Express 🍍", category: "flowers", type: "hybrid",
-            price: 5800, rating: 4.8,
-            description: "Tropical flavors with balanced effects.",
-            shengDesc: "Fresh kama mananasi. Utapenda taste.",
-            image: "fas fa-cannabis", badge: "Customer Choice",
-            thc: "18-22%", cbd: "0.2%"
+            id: 22, name: "Shatter 💎", category: "concentrates", type: "hybrid",
+            price: 7500, rating: 4.8, thc: "80-88%", cbd: "0.5%",
+            description: "Golden, glass-like concentrate with high terpene content.",
+            shengDesc: "Pure gold! Potency iko juu sana.",
+            image: "fas fa-gem", badge: "Premium 💎", effects: ["Intense", "Potent", "Clean"],
+            flavors: ["Strain-specific"], labTested: true
+        },
+        
+        // ===== ACCESSORIES =====
+        {
+            id: 23, name: "Glass Pipe 🎨", category: "accessories", type: "accessory",
+            price: 4500, rating: 4.5, thc: "N/A", cbd: "N/A",
+            description: "Hand-blown glass pipe with intricate design. Durable and stylish.",
+            shengDesc: "Accessory ya kuvutia. Design iko poa!",
+            image: "fas fa-tools", badge: "Limited", effects: ["N/A"], flavors: ["N/A"], labTested: false
         },
         {
-            id: 10, name: "Brownie Bites 🍫", category: "edibles", type: "indica",
-            price: 4000, rating: 4.6,
-            description: "Delicious chocolate brownies, 25mg THC each.",
-            shengDesc: "Unataka kula kitu tamu? Hizi brownies ni moto.",
-            image: "fas fa-cookie-bite", badge: "Yummy 😋",
-            thc: "125mg", cbd: "5mg"
+            id: 24, name: "Grinder 4-Piece 🌀", category: "accessories", type: "accessory",
+            price: 2800, rating: 4.6, thc: "N/A", cbd: "N/A",
+            description: "Premium aluminum grinder with pollen catcher. Magnetic lid.",
+            shengDesc: "Kusaga maua inakuwa easy. Pollen catcher iko!",
+            image: "fas fa-tools", badge: "Must Have ✅", effects: ["N/A"], flavors: ["N/A"], labTested: false
+        },
+        {
+            id: 25, name: "Rolling Papers Kit 📜", category: "accessories", type: "accessory",
+            price: 1500, rating: 4.4, thc: "N/A", cbd: "N/A",
+            description: "Premium rolling papers + filters + rolling tray. 50 papers included.",
+            shengDesc: "Kwa wale wanapenda kuvuta rolled. Complete kit!",
+            image: "fas fa-scroll", badge: "Value Pack 💰", effects: ["N/A"], flavors: ["N/A"], labTested: false
+        },
+        {
+            id: 26, name: "Storage Jar 🔒", category: "accessories", type: "accessory",
+            price: 1800, rating: 4.7, thc: "N/A", cbd: "N/A",
+            description: "UV-protected glass jar with humidity pack. Keeps flowers fresh.",
+            shengDesc: "Keep your maua fresh for longer. Airtight and smell-proof!",
+            image: "fas fa-jar", badge: "Essential", effects: ["N/A"], flavors: ["N/A"], labTested: false
+        },
+        {
+            id: 27, name: "Dab Rig 🔥", category: "accessories", type: "accessory",
+            price: 8500, rating: 4.8, thc: "N/A", cbd: "N/A",
+            description: "Premium glass dab rig with quartz banger. For concentrates.",
+            shengDesc: "Kwa wale wanapenda concentrates. Quality glass!",
+            image: "fas fa-fire", badge: "Premium 🔥", effects: ["N/A"], flavors: ["N/A"], labTested: false
         }
     ];
     
@@ -192,6 +304,13 @@ const GreenLeafApp = (function() {
         if (half) stars += '<i class="fas fa-star-half-alt"></i>';
         for (let i = 0; i < 5 - full - (half ? 1 : 0); i++) stars += '<i class="far fa-star"></i>';
         return stars;
+    }
+    
+    function getEffectsBadges(effects) {
+        if (!effects || effects[0] === 'N/A') return '';
+        return `<div class="effects-badges">
+            ${effects.map(e => `<span class="effect-badge">${e}</span>`).join('')}
+        </div>`;
     }
     
     // Cart Functions
@@ -253,16 +372,32 @@ const GreenLeafApp = (function() {
         if (document.querySelector('.cart-items')) loadCartPage();
     }
     
-    // Load Products
-    function loadProducts(filter = 'all') {
+    // Load Products with Enhanced Display
+    function loadProducts(filter = 'all', type = 'all') {
         const container = document.getElementById('productsGrid');
         if (!container) return;
         
         let filtered = products;
-        if (filter !== 'all') filtered = products.filter(p => p.category === filter);
+        if (filter !== 'all') {
+            filtered = filtered.filter(p => p.category === filter);
+        }
+        if (type !== 'all') {
+            filtered = filtered.filter(p => p.type === type);
+        }
+        
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div class="no-products">
+                    <i class="fas fa-leaf"></i>
+                    <h3>No products found</h3>
+                    <p>Try a different filter or check back soon!</p>
+                </div>
+            `;
+            return;
+        }
         
         container.innerHTML = filtered.map(product => `
-            <div class="product-card" data-category="${product.category}">
+            <div class="product-card" data-category="${product.category}" data-type="${product.type}">
                 ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
                 <div class="product-image">
                     <i class="${product.image}"></i>
@@ -271,20 +406,21 @@ const GreenLeafApp = (function() {
                     <h3 class="product-title">${product.name}</h3>
                     <p class="product-description">${product.description}</p>
                     <p class="sheng-tagline">💚 "${product.shengDesc}"</p>
+                    ${getEffectsBadges(product.effects)}
                     <div class="product-meta">
                         <div class="product-details">
                             <span class="thc-label">THC: ${product.thc}</span>
                             <span class="cbd-label">CBD: ${product.cbd}</span>
                         </div>
-                        <div class="product-rating">${getRatingStars(product.rating)}</div>
+                        <div class="product-rating">${getRatingStars(product.rating)} (${product.rating})</div>
                     </div>
                     <div class="product-price">${formatKES(product.price)}</div>
                     <div class="product-actions">
                         <button class="add-to-cart" onclick="GreenLeafApp.addToCart(${product.id})">
                             <i class="fas fa-cart-plus"></i> Weka Cart
                         </button>
-                        <button class="view-details" onclick="viewProduct(${product.id})">
-                            <i class="fas fa-eye"></i> Angalia
+                        <button class="quick-view" onclick="quickView(${product.id})">
+                            <i class="fas fa-eye"></i> Quick View
                         </button>
                     </div>
                 </div>
@@ -292,9 +428,45 @@ const GreenLeafApp = (function() {
         `).join('');
     }
     
-    function viewProduct(id) {
-        window.location.href = `products.html?id=${id}`;
-    }
+    // Quick View Modal
+    window.quickView = function(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        
+        const modal = document.createElement('div');
+        modal.className = 'quick-view-modal';
+        modal.innerHTML = `
+            <div class="quick-view-content">
+                <button class="quick-view-close">&times;</button>
+                <div class="quick-view-grid">
+                    <div class="quick-view-image">
+                        <i class="${product.image}" style="font-size: 6rem;"></i>
+                    </div>
+                    <div class="quick-view-info">
+                        <h2>${product.name}</h2>
+                        <div class="product-rating">${getRatingStars(product.rating)} (${product.rating})</div>
+                        <p class="quick-view-desc">${product.description}</p>
+                        <p class="quick-view-sheng">💚 "${product.shengDesc}"</p>
+                        <div class="quick-view-details">
+                            <div><strong>THC:</strong> ${product.thc}</div>
+                            <div><strong>CBD:</strong> ${product.cbd}</div>
+                            <div><strong>Effects:</strong> ${product.effects?.join(', ') || 'N/A'}</div>
+                            <div><strong>Flavors:</strong> ${product.flavors?.join(', ') || 'N/A'}</div>
+                            <div><strong>Lab Tested:</strong> ${product.labTested ? '✅ Yes' : 'N/A'}</div>
+                        </div>
+                        <div class="quick-view-price">${formatKES(product.price)}</div>
+                        <button class="btn-primary" onclick="GreenLeafApp.addToCart(${product.id}); document.querySelector('.quick-view-modal').remove();">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        
+        modal.querySelector('.quick-view-close').onclick = () => modal.remove();
+        modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+    };
     
     // Load Cart Page
     function loadCartPage() {
@@ -308,9 +480,10 @@ const GreenLeafApp = (function() {
                     <i class="fas fa-shopping-cart"></i>
                     <h3>Cart yako iko empty 😢</h3>
                     <p>Weka bidhaa kwanza ndo uanze!</p>
-                    <a href="products.html" class="btn-primary">Nunua Sasa</a>
+                    <a href="products.html" class="btn-primary">Browse Products</a>
                 </div>
             `;
+            summary.innerHTML = '';
             return;
         }
         
@@ -318,8 +491,8 @@ const GreenLeafApp = (function() {
             <div class="cart-item">
                 <div class="cart-item-info">
                     <h4>${item.name}</h4>
-                    <p>${item.description}</p>
-                    <div class="cart-item-price">${formatKES(item.price)}</div>
+                    <p>${item.description.substring(0, 60)}...</p>
+                    <div class="cart-item-price">${formatKES(item.price)} each</div>
                 </div>
                 <div class="quantity-controls">
                     <button onclick="GreenLeafApp.updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
@@ -335,7 +508,7 @@ const GreenLeafApp = (function() {
         
         const subtotal = getCartTotal();
         const tax = subtotal * 0.1;
-        const shipping = getDeliveryFee();
+        const shipping = subtotal > 10000 ? 0 : 500;
         const total = subtotal + tax + shipping;
         
         summary.innerHTML = `
@@ -344,20 +517,19 @@ const GreenLeafApp = (function() {
             <div class="summary-item"><span>Tax (10%)</span><span>${formatKES(tax)}</span></div>
             <div class="summary-item"><span>Shipping 🚚</span><span>${shipping === 0 ? 'FREE' : formatKES(shipping)}</span></div>
             <div class="summary-total"><span>Total 💰</span><span>${formatKES(total)}</span></div>
-            <button class="btn-primary" onclick="GreenLeafApp.checkout()">Checkout Sasa</button>
+            <button class="btn-primary" onclick="GreenLeafApp.checkout()">Proceed to Checkout</button>
             <p class="cart-note">💚 Free shipping on orders over KES 10,000</p>
+            <p class="cart-note">🚚 Delivery: 1-3 days (Nairobi) | 3-5 days (Other towns)</p>
         `;
     }
+    
+    // M-Pesa Integration
+    let countdownInterval, currentOrderNumber;
     
     function getDeliveryFee() {
         const selected = document.querySelector('input[name="delivery"]:checked');
         return selected && selected.value === 'other' ? 500 : 0;
     }
-    
-    // M-Pesa Integration
-    let countdownInterval;
-    let currentOrderNumber;
-    let currentAmount;
     
     function checkout() {
         if (cart.length === 0) {
@@ -369,7 +541,6 @@ const GreenLeafApp = (function() {
         const tax = subtotal * 0.1;
         const shipping = getDeliveryFee();
         const total = subtotal + tax + shipping;
-        currentAmount = total;
         
         showMpesaModal(total);
     }
@@ -413,7 +584,6 @@ const GreenLeafApp = (function() {
             return;
         }
         
-        // Simulate payment processing
         const loading = document.createElement('div');
         loading.className = 'loading-overlay';
         loading.innerHTML = '<div><i class="fas fa-spinner fa-pulse fa-3x"></i><p>Processing payment... Inangojea M-Pesa confirmation</p></div>';
@@ -425,7 +595,6 @@ const GreenLeafApp = (function() {
             clearInterval(countdownInterval);
             showSuccessModal();
             
-            // Clear cart
             cart = [];
             saveCart();
             updateCartCount();
@@ -452,6 +621,14 @@ const GreenLeafApp = (function() {
         }
     }
     
+    // Filter by strain type
+    function filterByType(type) {
+        loadProducts('all', type);
+        document.querySelectorAll('.strain-filter-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.type === type);
+        });
+    }
+    
     // Carousel
     function initCarousel() {
         const track = document.getElementById('testimonialTrack');
@@ -465,7 +642,6 @@ const GreenLeafApp = (function() {
         let current = 0;
         const total = slides.length;
         
-        // Create dots
         if (dotsContainer) {
             dotsContainer.innerHTML = '';
             for (let i = 0; i < total; i++) {
@@ -486,21 +662,17 @@ const GreenLeafApp = (function() {
         
         if (prev) prev.onclick = () => goToSlide(current - 1);
         if (next) next.onclick = () => goToSlide(current + 1);
-        
-        // Auto slide every 5 seconds
         setInterval(() => goToSlide(current + 1), 5000);
     }
     
     // Event Listeners
     function setupEventListeners() {
-        // Mobile menu
         const menuToggle = document.getElementById('menuToggle');
         const navLinks = document.getElementById('navLinks');
         if (menuToggle && navLinks) {
             menuToggle.onclick = () => navLinks.classList.toggle('active');
         }
         
-        // Search
         const searchToggle = document.getElementById('searchToggle');
         const searchBox = document.getElementById('searchBox');
         if (searchToggle && searchBox) {
@@ -509,41 +681,32 @@ const GreenLeafApp = (function() {
             if (searchClose) searchClose.onclick = () => searchBox.classList.remove('active');
         }
         
-        // Search input functionality
         const searchInput = document.getElementById('searchInput');
         if (searchInput) {
             searchInput.addEventListener('input', function(e) {
                 const term = e.target.value.toLowerCase();
-                const products = document.querySelectorAll('.product-card');
-                products.forEach(product => {
-                    const title = product.querySelector('.product-title')?.textContent.toLowerCase() || '';
-                    const desc = product.querySelector('.product-description')?.textContent.toLowerCase() || '';
-                    const sheng = product.querySelector('.sheng-tagline')?.textContent.toLowerCase() || '';
-                    const matches = title.includes(term) || desc.includes(term) || sheng.includes(term);
-                    product.style.display = matches || !term ? 'block' : 'none';
+                const productCards = document.querySelectorAll('.product-card');
+                productCards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    card.style.display = text.includes(term) || !term ? 'block' : 'none';
                 });
             });
         }
         
-        // Filters
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.onclick = () => {
                 document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                loadProducts(btn.dataset.filter);
+                loadProducts(btn.dataset.filter, 'all');
             };
         });
         
-        // Back to top
         const backBtn = document.getElementById('backToTop');
         if (backBtn) {
-            window.onscroll = () => {
-                backBtn.classList.toggle('visible', window.scrollY > 300);
-            };
+            window.onscroll = () => backBtn.classList.toggle('visible', window.scrollY > 300);
             backBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
         }
         
-        // Newsletter
         const newsletterForm = document.getElementById('newsletterForm');
         if (newsletterForm) {
             newsletterForm.onsubmit = (e) => {
@@ -557,25 +720,17 @@ const GreenLeafApp = (function() {
             };
         }
         
-        // M-Pesa modals
-        const confirmPaymentBtn = document.getElementById('confirmPayment');
-        const cancelPaymentBtn = document.getElementById('cancelPayment');
-        const closeSuccessBtn = document.getElementById('closeSuccess');
-        const modalCloseBtns = document.querySelectorAll('.modal-close');
-        
-        if (confirmPaymentBtn) confirmPaymentBtn.onclick = confirmPayment;
-        if (cancelPaymentBtn) cancelPaymentBtn.onclick = cancelPayment;
-        if (closeSuccessBtn) closeSuccessBtn.onclick = () => {
+        document.getElementById('confirmPayment')?.addEventListener('click', confirmPayment);
+        document.getElementById('cancelPayment')?.addEventListener('click', cancelPayment);
+        document.getElementById('closeSuccess')?.addEventListener('click', () => {
             document.getElementById('successModal')?.classList.remove('active');
             window.location.href = 'products.html';
-        };
+        });
         
-        // Close modals on X click
-        modalCloseBtns.forEach(btn => {
+        document.querySelectorAll('.modal-close').forEach(btn => {
             btn.onclick = () => btn.closest('.modal')?.classList.remove('active');
         });
         
-        // Delivery option selection
         document.querySelectorAll('.delivery-option').forEach(opt => {
             opt.onclick = function() {
                 document.querySelectorAll('.delivery-option').forEach(o => o.classList.remove('selected'));
@@ -585,23 +740,28 @@ const GreenLeafApp = (function() {
             };
         });
         
-        // WhatsApp
         const whatsappBtn = document.getElementById('whatsappFloat');
         if (whatsappBtn) {
             whatsappBtn.onclick = () => {
                 window.open('https://wa.me/254700123456?text=Hujambo!%20I%20need%20help%20with%20an%20order%20from%20GreenLeaf%20KE.', '_blank');
             };
         }
+        
+        // Strain filter buttons
+        document.querySelectorAll('.strain-filter-btn')?.forEach(btn => {
+            btn.onclick = () => filterByType(btn.dataset.type);
+        });
     }
     
     // Initialize
     function init() {
-        console.log('🇰🇪 GreenLeaf KE - Kenyan Edition Loaded!');
+        console.log('🌿 GreenLeaf KE - Fully Functional Cannabis E-Commerce');
+        console.log(`📦 ${products.length} products available`);
         updateCartCount();
         setupEventListeners();
         
         if (document.getElementById('productsGrid')) {
-            loadProducts('all');
+            loadProducts('all', 'all');
         }
         if (document.querySelector('.cart-items')) {
             loadCartPage();
@@ -609,7 +769,6 @@ const GreenLeafApp = (function() {
         
         initCarousel();
         
-        // Hide loading screen if already verified
         if (sessionStorage.getItem('age_verified') === 'true') {
             hideLoadingScreen();
         }
@@ -626,15 +785,4 @@ const GreenLeafApp = (function() {
         updateCartCount,
         products
     };
-})();
-
-// Make sure age verification runs first
-(function() {
-    console.log('Initial age check running...');
-    if (!sessionStorage.getItem('age_verified')) {
-        const modal = document.getElementById('ageVerification');
-        if (modal) {
-            modal.style.display = 'flex';
-        }
-    }
 })();
