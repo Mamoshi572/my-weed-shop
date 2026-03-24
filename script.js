@@ -1,11 +1,98 @@
 // ========================================
 // GREENLEAF KE - COMPLETE JAVASCRIPT
 // Kenyan Edition with M-Pesa Integration
+// FIXED: Age verification buttons now work
 // ========================================
 
-// Main Application
+// Wait for DOM to be fully loaded
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM Loaded - Initializing GreenLeaf KE');
+    
+    // Check age verification
+    checkAgeVerification();
+    
+    // Initialize the app
+    setTimeout(function() {
+        GreenLeafApp.init();
+    }, 100);
+});
+
+// Age verification function
+function checkAgeVerification() {
+    const ageModal = document.getElementById('ageVerification');
+    const loadingScreen = document.getElementById('loadingScreen');
+    
+    // Check if age is already verified in this session
+    if (sessionStorage.getItem('age_verified') === 'true') {
+        console.log('Age already verified');
+        if (ageModal) ageModal.style.display = 'none';
+        if (loadingScreen) hideLoadingScreen();
+        return true;
+    }
+    
+    // Show age modal
+    if (ageModal) {
+        console.log('Showing age verification modal');
+        ageModal.style.display = 'flex';
+        
+        // Get buttons
+        const confirmBtn = document.getElementById('confirmAge');
+        const declineBtn = document.getElementById('declineAge');
+        
+        // Set up confirm button
+        if (confirmBtn) {
+            // Remove any existing listeners
+            const newConfirmBtn = confirmBtn.cloneNode(true);
+            confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
+            
+            newConfirmBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                console.log('Confirm button clicked - Age verified');
+                sessionStorage.setItem('age_verified', 'true');
+                
+                // Hide modal with animation
+                if (ageModal) {
+                    ageModal.style.opacity = '0';
+                    setTimeout(() => {
+                        ageModal.style.display = 'none';
+                        hideLoadingScreen();
+                        // Re-initialize app after verification
+                        GreenLeafApp.init();
+                    }, 300);
+                }
+            });
+        }
+        
+        // Set up decline button
+        if (declineBtn) {
+            const newDeclineBtn = declineBtn.cloneNode(true);
+            declineBtn.parentNode.replaceChild(newDeclineBtn, declineBtn);
+            
+            newDeclineBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                console.log('Decline button clicked - Redirecting');
+                window.location.href = 'https://www.samhsa.gov/';
+            });
+        }
+    }
+    
+    return false;
+}
+
+function hideLoadingScreen() {
+    const loadingScreen = document.getElementById('loadingScreen');
+    if (loadingScreen) {
+        loadingScreen.style.opacity = '0';
+        setTimeout(() => {
+            loadingScreen.style.display = 'none';
+            document.body.classList.add('loaded');
+        }, 500);
+    }
+}
+
+// Main Application Module
 const GreenLeafApp = (function() {
-    // Cart Management
+    // Cart data structure
     let cart = JSON.parse(localStorage.getItem('greenleaf_cart_ke')) || [];
     
     // Product Database with KES Prices
@@ -205,6 +292,10 @@ const GreenLeafApp = (function() {
         `).join('');
     }
     
+    function viewProduct(id) {
+        window.location.href = `products.html?id=${id}`;
+    }
+    
     // Load Cart Page
     function loadCartPage() {
         const container = document.querySelector('.cart-items');
@@ -361,6 +452,45 @@ const GreenLeafApp = (function() {
         }
     }
     
+    // Carousel
+    function initCarousel() {
+        const track = document.getElementById('testimonialTrack');
+        const slides = document.querySelectorAll('.testimonial-card');
+        const prev = document.querySelector('.carousel-btn.prev');
+        const next = document.querySelector('.carousel-btn.next');
+        const dotsContainer = document.getElementById('carouselDots');
+        
+        if (!track || slides.length === 0) return;
+        
+        let current = 0;
+        const total = slides.length;
+        
+        // Create dots
+        if (dotsContainer) {
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < total; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'dot' + (i === 0 ? ' active' : '');
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+        }
+        
+        function goToSlide(index) {
+            current = (index + total) % total;
+            track.style.transform = `translateX(-${current * 100}%)`;
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === current);
+            });
+        }
+        
+        if (prev) prev.onclick = () => goToSlide(current - 1);
+        if (next) next.onclick = () => goToSlide(current + 1);
+        
+        // Auto slide every 5 seconds
+        setInterval(() => goToSlide(current + 1), 5000);
+    }
+    
     // Event Listeners
     function setupEventListeners() {
         // Mobile menu
@@ -375,7 +505,24 @@ const GreenLeafApp = (function() {
         const searchBox = document.getElementById('searchBox');
         if (searchToggle && searchBox) {
             searchToggle.onclick = () => searchBox.classList.toggle('active');
-            document.getElementById('searchCloseBtn')?.onclick = () => searchBox.classList.remove('active');
+            const searchClose = document.getElementById('searchCloseBtn');
+            if (searchClose) searchClose.onclick = () => searchBox.classList.remove('active');
+        }
+        
+        // Search input functionality
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', function(e) {
+                const term = e.target.value.toLowerCase();
+                const products = document.querySelectorAll('.product-card');
+                products.forEach(product => {
+                    const title = product.querySelector('.product-title')?.textContent.toLowerCase() || '';
+                    const desc = product.querySelector('.product-description')?.textContent.toLowerCase() || '';
+                    const sheng = product.querySelector('.sheng-tagline')?.textContent.toLowerCase() || '';
+                    const matches = title.includes(term) || desc.includes(term) || sheng.includes(term);
+                    product.style.display = matches || !term ? 'block' : 'none';
+                });
+            });
         }
         
         // Filters
@@ -402,23 +549,30 @@ const GreenLeafApp = (function() {
             newsletterForm.onsubmit = (e) => {
                 e.preventDefault();
                 const success = document.getElementById('newsletterSuccess');
-                success.style.display = 'block';
-                newsletterForm.reset();
-                setTimeout(() => success.style.display = 'none', 5000);
+                if (success) {
+                    success.style.display = 'block';
+                    newsletterForm.reset();
+                    setTimeout(() => success.style.display = 'none', 5000);
+                }
             };
         }
         
         // M-Pesa modals
-        document.getElementById('confirmPayment')?.addEventListener('click', confirmPayment);
-        document.getElementById('cancelPayment')?.addEventListener('click', cancelPayment);
-        document.getElementById('closeSuccess')?.addEventListener('click', () => {
-            document.getElementById('successModal').classList.remove('active');
+        const confirmPaymentBtn = document.getElementById('confirmPayment');
+        const cancelPaymentBtn = document.getElementById('cancelPayment');
+        const closeSuccessBtn = document.getElementById('closeSuccess');
+        const modalCloseBtns = document.querySelectorAll('.modal-close');
+        
+        if (confirmPaymentBtn) confirmPaymentBtn.onclick = confirmPayment;
+        if (cancelPaymentBtn) cancelPaymentBtn.onclick = cancelPayment;
+        if (closeSuccessBtn) closeSuccessBtn.onclick = () => {
+            document.getElementById('successModal')?.classList.remove('active');
             window.location.href = 'products.html';
-        });
+        };
         
         // Close modals on X click
-        document.querySelectorAll('.modal-close').forEach(btn => {
-            btn.onclick = () => btn.closest('.modal').classList.remove('active');
+        modalCloseBtns.forEach(btn => {
+            btn.onclick = () => btn.closest('.modal')?.classList.remove('active');
         });
         
         // Delivery option selection
@@ -438,79 +592,6 @@ const GreenLeafApp = (function() {
                 window.open('https://wa.me/254700123456?text=Hujambo!%20I%20need%20help%20with%20an%20order%20from%20GreenLeaf%20KE.', '_blank');
             };
         }
-        
-        // Age verification
-        const ageModal = document.getElementById('ageVerification');
-        if (ageModal && !sessionStorage.getItem('age_verified')) {
-            ageModal.style.display = 'flex';
-            document.getElementById('confirmAge').onclick = () => {
-                sessionStorage.setItem('age_verified', 'true');
-                ageModal.style.opacity = '0';
-                setTimeout(() => {
-                    ageModal.style.display = 'none';
-                    hideLoadingScreen();
-                }, 300);
-            };
-            document.getElementById('declineAge').onclick = () => {
-                window.location.href = 'https://www.samhsa.gov/';
-            };
-        } else if (ageModal) {
-            ageModal.style.display = 'none';
-            hideLoadingScreen();
-        }
-        
-        // Carousel
-        initCarousel();
-    }
-    
-    function hideLoadingScreen() {
-        const loading = document.getElementById('loadingScreen');
-        if (loading) {
-            loading.style.opacity = '0';
-            setTimeout(() => {
-                loading.style.display = 'none';
-                document.body.classList.add('loaded');
-            }, 500);
-        }
-    }
-    
-    function initCarousel() {
-        const track = document.getElementById('testimonialTrack');
-        const slides = document.querySelectorAll('.testimonial-card');
-        const prev = document.querySelector('.carousel-btn.prev');
-        const next = document.querySelector('.carousel-btn.next');
-        const dotsContainer = document.getElementById('carouselDots');
-        
-        if (!track || slides.length === 0) return;
-        
-        let current = 0;
-        const total = slides.length;
-        
-        // Create dots
-        dotsContainer.innerHTML = '';
-        for (let i = 0; i < total; i++) {
-            const dot = document.createElement('span');
-            dot.className = 'dot' + (i === 0 ? ' active' : '');
-            dot.onclick = () => goToSlide(i);
-            dotsContainer.appendChild(dot);
-        }
-        
-        function goToSlide(index) {
-            current = (index + total) % total;
-            track.style.transform = `translateX(-${current * 100}%)`;
-            document.querySelectorAll('.dot').forEach((dot, i) => {
-                dot.classList.toggle('active', i === current);
-            });
-        }
-        
-        if (prev) prev.onclick = () => goToSlide(current - 1);
-        if (next) next.onclick = () => goToSlide(current + 1);
-        
-        setInterval(() => goToSlide(current + 1), 5000);
-    }
-    
-    function viewProduct(id) {
-        window.location.href = `products.html?id=${id}`;
     }
     
     // Initialize
@@ -526,95 +607,12 @@ const GreenLeafApp = (function() {
             loadCartPage();
         }
         
-        // Add CSS for loading overlay
-        const style = document.createElement('style');
-        style.textContent = `
-            .loading-overlay {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: rgba(0,0,0,0.9);
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                z-index: 10002;
-                color: white;
-                text-align: center;
-            }
-            .loading-overlay div {
-                background: var(--bg-card);
-                padding: 40px;
-                border-radius: 20px;
-            }
-            .loading-overlay i {
-                font-size: 3rem;
-                margin-bottom: 20px;
-                color: var(--lime-500);
-            }
-            .cart-item {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                padding: 20px 0;
-                border-bottom: 1px solid rgba(139,92,246,0.2);
-                flex-wrap: wrap;
-                gap: 16px;
-            }
-            .cart-item-info {
-                flex: 2;
-            }
-            .quantity-controls {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-            }
-            .quantity-controls button {
-                width: 30px;
-                height: 30px;
-                background: var(--bg-dark);
-                border: 1px solid rgba(139,92,246,0.3);
-                border-radius: 6px;
-                color: white;
-                cursor: pointer;
-            }
-            .remove-item {
-                background: none;
-                border: none;
-                color: var(--coral-500);
-                font-size: 1.2rem;
-                cursor: pointer;
-            }
-            .summary-item, .summary-total {
-                display: flex;
-                justify-content: space-between;
-                padding: 12px 0;
-                border-bottom: 1px solid rgba(139,92,246,0.2);
-            }
-            .summary-total {
-                font-size: 1.2rem;
-                font-weight: bold;
-                border-bottom: none;
-                margin-top: 12px;
-            }
-            .cart-note {
-                margin-top: 16px;
-                font-size: 0.8rem;
-                color: var(--text-muted);
-                text-align: center;
-            }
-            .empty-cart {
-                text-align: center;
-                padding: 60px 20px;
-            }
-            .empty-cart i {
-                font-size: 4rem;
-                color: var(--text-muted);
-                margin-bottom: 20px;
-            }
-        `;
-        document.head.appendChild(style);
+        initCarousel();
+        
+        // Hide loading screen if already verified
+        if (sessionStorage.getItem('age_verified') === 'true') {
+            hideLoadingScreen();
+        }
     }
     
     // Public API
@@ -630,5 +628,13 @@ const GreenLeafApp = (function() {
     };
 })();
 
-// Initialize on DOM Load
-document.addEventListener('DOMContentLoaded', GreenLeafApp.init);
+// Make sure age verification runs first
+(function() {
+    console.log('Initial age check running...');
+    if (!sessionStorage.getItem('age_verified')) {
+        const modal = document.getElementById('ageVerification');
+        if (modal) {
+            modal.style.display = 'flex';
+        }
+    }
+})();
