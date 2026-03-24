@@ -3,57 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GreenLeaf Dispensary | Premium Cannabis Products</title>
-    <meta name="description" content="Premium cannabis dispensary offering lab-tested cannabis products, edibles, and accessories.">
-    <meta name="keywords" content="cannabis, dispensary, weed, marijuana, edibles, CBD, THC">
+    <title>GreenLeaf KE | Premium Cannabis Kenya 🇰🇪</title>
+    <meta name="description" content="Premium cannabis dispensary in Kenya offering lab-tested products, edibles, and accessories. Fast delivery Nairobi, Mombasa, Kisumu.">
+    <meta name="keywords" content="cannabis Kenya, weed Nairobi, bangi, edibles Kenya, CBD Kenya, maua">
     
-    <!-- Open Graph / Social Media Meta Tags -->
-    <meta property="og:title" content="GreenLeaf Dispensary | Premium Cannabis">
-    <meta property="og:description" content="Discover premium cannabis products, lab-tested for quality and safety.">
+    <!-- Open Graph -->
+    <meta property="og:title" content="GreenLeaf KE | Premium Cannabis Kenya">
+    <meta property="og:description" content="Premium cannabis products delivered to your doorstep in Kenya.">
     <meta property="og:image" content="https://my-weed-shop.vercel.app/images/og-image.jpg">
     <meta property="og:url" content="https://my-weed-shop.vercel.app">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     
     <!-- Stylesheets -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- AOS Animation Library -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     
-    <!-- Cart Notification -->
-    <div id="cartNotification" class="cart-notification">
-        <span>Product added to cart!</span>
-        <button class="close-notification">&times;</button>
-    </div>
+    <!-- Critical CSS -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; background: #0F0F1A; }
+        .age-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 15, 26, 0.98); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; justify-content: center; align-items: center; z-index: 9999; }
+        .loading-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #8B5CF6 0%, #FF6B6B 100%); display: flex; justify-content: center; align-items: center; z-index: 9998; transition: opacity 0.5s ease; }
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(15, 15, 26, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 1000; border-bottom: 1px solid rgba(139, 92, 246, 0.2); }
+        body:not(.loaded) > *:not(.age-modal):not(.loading-screen):not(.navbar) { opacity: 0; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        @media (max-width: 768px) { .container { padding: 0 16px; } }
+    </style>
 </head>
 <body>
     <!-- Age Verification Modal -->
     <div id="ageVerification" class="age-modal">
         <div class="age-modal-content">
             <div class="age-icon">
-                <i class="fas fa-cannabis"></i>
+                <i class="fas fa-shield-alt"></i>
             </div>
-            <h2>Age Verification</h2>
-            <p>You must be 21 years or older to enter this website. By entering, you agree to our Terms of Service and Privacy Policy.</p>
+            <h2>Uthibitishaji wa Umri</h2>
+            <p>You must be 21 years or older to enter this website. By entering, you agree to our Terms of Service.</p>
+            <p class="sheng-text">💚 *Sheng:* Kama uko above 21, karibu ndani. Kama under, rudi kwa wazazi.</p>
             <div class="age-buttons">
-                <button id="confirmAge" class="btn">I am 21 or older</button>
-                <button id="declineAge" class="btn-outline">I am under 21</button>
+                <button id="confirmAge" class="btn-primary" title="Confirm I am 21 years or older">✅ Niko 21+ (I'm 21+)</button>
+                <button id="declineAge" class="btn-secondary" title="Decline - I am under 21 years old">❌ Sina 21 (Under 21)</button>
             </div>
-            <p class="disclaimer-note">This website is for portfolio demonstration purposes only.</p>
+            <p class="disclaimer-note">⚠️ This is a portfolio demonstration website. No actual sales.</p>
         </div>
     </div>
 
     <!-- Loading Screen -->
     <div id="loadingScreen" class="loading-screen">
         <div class="loader">
-            <div class="leaf-loader">
-                <i class="fas fa-leaf"></i>
-            </div>
-            <p>Loading GreenLeaf...</p>
+            <div class="spinner"></div>
+            <p>Inaload... Tupo soon! 💚</p>
         </div>
     </div>
 
@@ -62,60 +62,62 @@
         <div class="container">
             <a href="index.html" class="logo">
                 <i class="fas fa-leaf"></i>
-                <span>GreenLeaf</span>
+                <span>GreenLeaf <span class="ke-badge">KE</span></span>
             </a>
             
             <div class="nav-center">
                 <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="index.html" class="active">Nyumbani</a></li>
+                    <li><a href="about.html">About Sisi</a></li>
                     <li class="dropdown">
-                        <a href="products.html"><i class="fas fa-cannabis"></i> Products <i class="fas fa-chevron-down"></i></a>
+                        <a href="products.html">Bidhaa <i class="fas fa-chevron-down"></i></a>
                         <div class="dropdown-content">
-                            <a href="products.html?category=flowers"><i class="fas fa-spa"></i> Flowers</a>
-                            <a href="products.html?category=edibles"><i class="fas fa-cookie-bite"></i> Edibles</a>
-                            <a href="products.html?category=concentrates"><i class="fas fa-vial"></i> Concentrates</a>
-                            <a href="products.html?category=accessories"><i class="fas fa-tools"></i> Accessories</a>
+                            <a href="products.html?category=flowers">🌿 Maua (Flowers)</a>
+                            <a href="products.html?category=edibles">🍪 Vitu vya Kula (Edibles)</a>
+                            <a href="products.html?category=concentrates">💎 Concentrates</a>
+                            <a href="products.html?category=accessories">🔧 Accessories</a>
                         </div>
                     </li>
-                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li><a href="contact.html">Wasiliana</a></li>
                 </ul>
             </div>
             
             <div class="nav-right">
-                <div class="search-container">
-                    <button class="search-toggle" id="searchToggle">
-                        <i class="fas fa-search"></i>
-                    </button>
-                    <div class="search-box" id="searchBox">
-                        <input type="text" placeholder="Search products..." id="searchInput">
-                        <button class="search-btn"><i class="fas fa-search"></i></button>
-                    </div>
-                </div>
-                <a href="cart.html" class="cart-icon" id="cartIcon">
+                <button class="search-toggle" id="searchToggle" title="Search products">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="cart.html" class="cart-icon">
                     <i class="fas fa-shopping-cart"></i>
                     <span class="cart-count">0</span>
                 </a>
-                <button class="menu-toggle" id="menuToggle">
+                <button class="menu-toggle" id="menuToggle" title="Menu">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
         </div>
+        
+        <div class="search-box" id="searchBox">
+            <div class="container">
+                <input type="text" id="searchInput" placeholder="Search bidhaa... e.g., Blue Dream, Edibles, Maua" title="Search products">
+                <button id="searchCloseBtn" title="Close search"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
     </nav>
 
-    <!-- Hero Section with Parallax -->
+    <!-- Hero Section -->
     <header class="hero">
         <div class="hero-bg"></div>
         <div class="container">
-            <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
-                <h1 class="hero-title">Experience Premium Cannabis</h1>
-                <p class="hero-subtitle">Lab-tested, quality guaranteed cannabis products delivered to your door.</p>
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <div class="hero-badge">🇰🇪 100% Kenyan Owned | Premium Quality</div>
+                <h1 class="hero-title">Experience <span class="gradient-text">Premium Cannabis</span> Delivered to Your Doorstep</h1>
+                <p class="hero-subtitle">Lab-tested, quality guaranteed products. Fast delivery Nairobi, Mombasa, Kisumu & everywhere else.</p>
                 <div class="hero-buttons">
-                    <a href="products.html" class="btn btn-hero">
-                        <i class="fas fa-shopping-bag"></i> Shop Now
+                    <a href="products.html" class="btn-primary btn-large">
+                        <i class="fas fa-shopping-bag"></i> Nunua Sasa
                     </a>
-                    <a href="#featured" class="btn-outline btn-hero">
-                        <i class="fas fa-star"></i> Featured
+                    <a href="#featured" class="btn-outline btn-large">
+                        <i class="fas fa-star"></i> Angalia Bidhaa
                     </a>
                 </div>
                 <div class="hero-stats">
@@ -125,24 +127,18 @@
                     </div>
                     <div class="stat">
                         <h3>500+</h3>
-                        <p>Products</p>
+                        <p>Bidhaa</p>
                     </div>
                     <div class="stat">
                         <h3>10k+</h3>
-                        <p>Happy Customers</p>
+                        <p>Wateja Wameridhika</p>
                     </div>
                 </div>
             </div>
-            <div class="hero-image" data-aos="fade-left" data-aos-duration="1000">
-                <div class="floating-product">
-                    <i class="fas fa-cannabis"></i>
-                </div>
-            </div>
         </div>
-        
-        <!-- Scroll Indicator -->
         <div class="scroll-indicator">
             <i class="fas fa-chevron-down"></i>
+            <span>Skroli chini</span>
         </div>
     </header>
 
@@ -150,20 +146,24 @@
     <section class="trust-badges">
         <div class="container">
             <div class="badge">
-                <i class="fas fa-shield-alt"></i>
-                <span>Lab Tested</span>
+                <i class="fas fa-flask"></i>
+                <span>Lab Tested ✅</span>
+                <small>Quality guaranteed</small>
             </div>
             <div class="badge">
-                <i class="fas fa-truck"></i>
-                <span>Discreet Delivery</span>
+                <i class="fas fa-truck-fast"></i>
+                <span>Delivery Everywhere 🚚</span>
+                <small>Nationwide delivery</small>
             </div>
             <div class="badge">
-                <i class="fas fa-leaf"></i>
-                <span>Organic</span>
+                <i class="fas fa-seedling"></i>
+                <span>Organic 🌱</span>
+                <small>Pure & natural</small>
             </div>
             <div class="badge">
-                <i class="fas fa-award"></i>
-                <span>Award Winning</span>
+                <i class="fas fa-medal"></i>
+                <span>Watu Wanapenda 💚</span>
+                <small>Top-rated in KE</small>
             </div>
         </div>
     </section>
@@ -172,275 +172,301 @@
     <section id="featured" class="featured-products">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
-                <h2>Featured Products</h2>
-                <p>Our most popular premium selections</p>
-                <div class="section-line"></div>
+                <span class="section-tag">Bidhaa Zetu</span>
+                <h2>Featured <span class="gradient-text">Products</span></h2>
+                <p>Best sellers that wateja wanapenda most 🔥</p>
             </div>
             
-            <div class="products-filter">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="flowers">Flowers</button>
-                <button class="filter-btn" data-filter="edibles">Edibles</button>
-                <button class="filter-btn" data-filter="concentrates">Concentrates</button>
+            <div class="products-filter" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all" title="Show all products">All 💚</button>
+                <button class="filter-btn" data-filter="flowers" title="Filter flowers/maua products">Maua 🌿</button>
+                <button class="filter-btn" data-filter="edibles" title="Filter edibles/vyakula products">Vyakula 🍪</button>
+                <button class="filter-btn" data-filter="concentrates" title="Filter concentrates products">Concentrates 💪</button>
             </div>
             
-            <div class="products-grid">
-                <!-- Product cards will be populated by JavaScript -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Products loaded by JavaScript -->
             </div>
             
             <div class="view-all" data-aos="fade-up">
-                <a href="products.html" class="btn">
-                    <i class="fas fa-eye"></i> View All Products
+                <a href="products.html" class="btn-outline">
+                    Angalia Bidhaa Zote <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Interactive Strain Guide -->
+    <!-- Strain Guide -->
     <section class="strain-guide">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
-                <h2>Strain Guide</h2>
-                <p>Find the perfect strain for your needs</p>
-                <div class="section-line"></div>
+                <span class="section-tag">Pata Strain Inakufaa</span>
+                <h2>Strain <span class="gradient-text">Guide</span></h2>
+                <p>Find your perfect match</p>
             </div>
             
             <div class="strain-types">
-                <div class="strain-type" data-aos="fade-right">
+                <div class="strain-card" data-aos="fade-up" data-aos-delay="0">
                     <div class="strain-icon indica">
                         <i class="fas fa-moon"></i>
                     </div>
-                    <h3>Indica</h3>
-                    <p>Relaxing, calming effects. Best for evening use and relaxation.</p>
-                    <a href="products.html?type=indica" class="strain-link">View Indica Strains →</a>
+                    <h3>Indica 💤</h3>
+                    <p>"Umelala vibaya?" Relaxing effects. Best for evening and kukaa tu.</p>
+                    <a href="products.html?type=indica" class="strain-link">Explore Indica →</a>
                 </div>
                 
-                <div class="strain-type" data-aos="fade-up">
+                <div class="strain-card" data-aos="fade-up" data-aos-delay="100">
                     <div class="strain-icon sativa">
                         <i class="fas fa-sun"></i>
                     </div>
-                    <h3>Sativa</h3>
-                    <p>Energetic, uplifting effects. Great for daytime creativity.</p>
-                    <a href="products.html?type=sativa" class="strain-link">View Sativa Strains →</a>
+                    <h3>Sativa ☀️</h3>
+                    <p>"Unahitaji energy?" Energetic, uplifting. Great for daytime hustle.</p>
+                    <a href="products.html?type=sativa" class="strain-link">Explore Sativa →</a>
                 </div>
                 
-                <div class="strain-type" data-aos="fade-left">
+                <div class="strain-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="strain-icon hybrid">
-                        <i class="fas fa-adjust"></i>
+                        <i class="fas fa-chart-line"></i>
                     </div>
-                    <h3>Hybrid</h3>
-                    <p>Balanced effects. Combines the best of both worlds.</p>
-                    <a href="products.html?type=hybrid" class="strain-link">View Hybrid Strains →</a>
+                    <h3>Hybrid ⚖️</h3>
+                    <p>"Balance ni key" Best of both worlds. Perfect for any vibe.</p>
+                    <a href="products.html?type=hybrid" class="strain-link">Explore Hybrid →</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Testimonials Carousel -->
+    <!-- Testimonials -->
     <section class="testimonials">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
-                <h2>Customer Reviews</h2>
-                <p>What our customers are saying</p>
-                <div class="section-line"></div>
+                <span class="section-tag">Watu Wanasema</span>
+                <h2>What Our <span class="gradient-text">Customers Say</span></h2>
+                <p>Join thousands of satisfied customers across Kenya</p>
             </div>
             
-            <div class="testimonial-carousel">
-                <button class="carousel-btn prev-btn">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                
-                <div class="testimonial-track">
-                    <div class="testimonial-slide active">
-                        <div class="testimonial-content">
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <p>"The quality is exceptional! Their Blue Dream strain is the best I've ever tried."</p>
-                            <div class="customer">
-                                <div class="customer-avatar">
-                                    <i class="fas fa-user"></i>
-                                </div>
-                                <div class="customer-info">
-                                    <h4>Alex Johnson</h4>
-                                    <span>Verified Buyer</span>
-                                </div>
+            <div class="testimonial-carousel" data-aos="fade-up">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>"Hii bidhaa ni moto! Blue Dream imenifanya nijisikie poa kabisa. Delivery ilifika haraka Nairobi."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">A</div>
+                            <div class="author-info">
+                                <h4>Alex Otieno</h4>
+                                <span>📍 Nairobi</span>
                             </div>
                         </div>
                     </div>
                     
-                    <div class="testimonial-slide">
-                        <div class="testimonial-content">
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star-half-alt"></i>
-                            </div>
-                            <p>"Fast, discreet delivery and excellent customer service. Will definitely order again!"</p>
-                            <div class="customer">
-                                <div class="customer-avatar">
-                                    <i class="fas fa-user"></i>
-                                </div>
-                                <div class="customer-info">
-                                    <h4>Sarah M.</h4>
-                                    <span>Verified Buyer</span>
-                                </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p>"Wueh! Quality ni ya juu sana. Watu wa Mombasa mko? Hii ndio place. Delivery ilifika within 2 days."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">S</div>
+                            <div class="author-info">
+                                <h4>Sarah Mwangi</h4>
+                                <span>📍 Mombasa</span>
                             </div>
                         </div>
                     </div>
                     
-                    <div class="testimonial-slide">
-                        <div class="testimonial-content">
-                            <div class="rating">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                            <p>"The lab reports give me confidence in what I'm buying. Quality is consistently excellent."</p>
-                            <div class="customer">
-                                <div class="customer-avatar">
-                                    <i class="fas fa-user"></i>
-                                </div>
-                                <div class="customer-info">
-                                    <h4>Michael T.</h4>
-                                    <span>Verified Buyer</span>
-                                </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>"Best service in Kenya! Customer care iko poa, discreet packaging, na products ziko fresh. 10/10 recommend."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">M</div>
+                            <div class="author-info">
+                                <h4>Michael Kipruto</h4>
+                                <span>📍 Kisumu</span>
                             </div>
                         </div>
                     </div>
                 </div>
-                
-                <button class="carousel-btn next-btn">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-                
-                <div class="carousel-dots">
-                    <span class="dot active"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                </div>
+                <button class="carousel-btn prev" title="Previous testimonial"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn next" title="Next testimonial"><i class="fas fa-chevron-right"></i></button>
+                <div class="carousel-dots" id="carouselDots"></div>
             </div>
         </div>
     </section>
 
-    <!-- Newsletter Subscription -->
+    <!-- Newsletter -->
     <section class="newsletter">
         <div class="container">
             <div class="newsletter-content" data-aos="zoom-in">
-                <h2>Stay Updated</h2>
-                <p>Subscribe to our newsletter for exclusive deals, new arrivals, and cannabis education.</p>
+                <i class="fas fa-envelope-open-text"></i>
+                <h2>Subscribe Kwa Updates 💌</h2>
+                <p>Get updates on new arrivals, deals, and cannabis tips. Usikose! 🔥</p>
                 <form id="newsletterForm" class="newsletter-form">
-                    <div class="form-group">
-                        <input type="email" placeholder="Your email address" required>
-                        <button type="submit" class="btn">
-                            <i class="fas fa-paper-plane"></i> Subscribe
-                        </button>
-                    </div>
-                    <div class="form-check">
-                        <input type="checkbox" id="newsletterConsent" required>
-                        <label for="newsletterConsent">I agree to receive marketing emails (must be 21+)</label>
-                    </div>
+                    <input type="email" placeholder="Email yako..." required title="Enter your email address">
+                    <button type="submit" class="btn-primary" title="Subscribe to newsletter">Jiunge Sasa <i class="fas fa-paper-plane"></i></button>
                 </form>
-                <p class="form-success" id="newsletterSuccess">Thank you for subscribing!</p>
+                <p class="form-success" id="newsletterSuccess">Asante! Umejiunga successfully! 💚</p>
             </div>
         </div>
     </section>
 
-    <!-- Enhanced Footer -->
+    <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section" data-aos="fade-up">
+            <div class="footer-grid">
+                <div class="footer-col">
                     <div class="footer-logo">
                         <i class="fas fa-leaf"></i>
-                        <span>GreenLeaf</span>
+                        <span>GreenLeaf <span class="ke-badge">KE</span></span>
                     </div>
-                    <p class="footer-description">Providing premium, lab-tested cannabis products since 2015.</p>
+                    <p>Providing premium, lab-tested cannabis products since 2015. Tuko Kenya for the culture 🇰🇪</p>
                     <div class="social-links">
                         <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                     </div>
                 </div>
                 
-                <div class="footer-section" data-aos="fade-up" data-aos-delay="100">
+                <div class="footer-col">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="products.html">Products</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                        <li><a href="cart.html">Shopping Cart</a></li>
+                        <li><a href="index.html">Nyumbani</a></li>
+                        <li><a href="about.html">About Sisi</a></li>
+                        <li><a href="products.html">Bidhaa</a></li>
+                        <li><a href="contact.html">Wasiliana</a></li>
+                        <li><a href="cart.html">Cart Yako</a></li>
                     </ul>
                 </div>
                 
-                <div class="footer-section" data-aos="fade-up" data-aos-delay="200">
-                    <h4>Products</h4>
+                <div class="footer-col">
+                    <h4>Categories</h4>
                     <ul>
-                        <li><a href="products.html?category=flowers">Flowers</a></li>
-                        <li><a href="products.html?category=edibles">Edibles</a></li>
+                        <li><a href="products.html?category=flowers">Maua (Flowers)</a></li>
+                        <li><a href="products.html?category=edibles">Edibles (Vyakula)</a></li>
                         <li><a href="products.html?category=concentrates">Concentrates</a></li>
                         <li><a href="products.html?category=accessories">Accessories</a></li>
-                        <li><a href="products.html?type=indica">Indica Strains</a></li>
                     </ul>
                 </div>
                 
-                <div class="footer-section" data-aos="fade-up" data-aos-delay="300">
+                <div class="footer-col">
                     <h4>Contact Info</h4>
-                    <div class="contact-info">
-                        <p><i class="fas fa-map-marker-alt"></i> 123 Green Street, Portland, OR 97201</p>
-                        <p><i class="fas fa-phone"></i> (503) 555-0123</p>
-                        <p><i class="fas fa-envelope"></i> info@greenleafdispensary.com</p>
-                        <p><i class="fas fa-clock"></i> Mon-Sat: 9AM-9PM, Sun: 10AM-8PM</p>
-                    </div>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya (Delivery Nationwide)</li>
+                        <li><i class="fas fa-phone"></i> +254 700 123 456</li>
+                        <li><i class="fas fa-envelope"></i> info@greenleafke.co.ke</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM-9PM, Sun: 10AM-8PM</li>
+                    </ul>
                 </div>
             </div>
             
             <div class="footer-bottom">
+                <p>&copy; 2024 GreenLeaf Ke. All rights reserved. Made with 💚 in Kenya</p>
                 <div class="footer-legal">
-                    <p>&copy; 2023 GreenLeaf Dispensary. All rights reserved.</p>
-                    <div class="legal-links">
-                        <a href="#">Privacy Policy</a>
-                        <a href="#">Terms of Service</a>
-                        <a href="#">Accessibility</a>
-                    </div>
-                </div>
-                <div class="footer-disclaimer">
-                    <p><strong>Disclaimer:</strong> This website is for portfolio demonstration purposes only. Must be 21+ to purchase cannabis products. These statements have not been evaluated by the FDA.</p>
-                    <div class="age-warning">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <span>For use only by adults 21 years of age and older.</span>
-                    </div>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Disclaimer</a>
                 </div>
             </div>
         </div>
         
-        <!-- Back to Top Button -->
-        <button id="backToTop" class="back-to-top">
-            <i class="fas fa-chevron-up"></i>
+        <button id="backToTop" class="back-to-top" title="Back to top">
+            <i class="fas fa-arrow-up"></i>
         </button>
     </footer>
+
+    <!-- M-Pesa Modal -->
+    <div id="mpesaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Lipa Na M-Pesa</h3>
+                <button class="modal-close" title="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-amount">
+                    <span>Total Amount</span>
+                    <h2 id="mpesaAmount">KES 0</h2>
+                </div>
+                <div class="form-group">
+                    <label for="mpesaNumber">M-Pesa Number</label>
+                    <input type="tel" id="mpesaNumber" placeholder="07XX XXX XXX" maxlength="10" title="Enter your M-Pesa phone number">
+                    <small>Enter the number you'll use to pay</small>
+                </div>
+                <div class="delivery-options">
+                    <label>📍 Delivery Location</label>
+                    <div class="delivery-option selected" data-value="nairobi">
+                        <input type="radio" name="delivery" value="nairobi" id="deliveryNairobi" checked> 
+                        <label for="deliveryNairobi">Nairobi (1-2 days) - <strong>Free</strong></label>
+                    </div>
+                    <div class="delivery-option" data-value="other">
+                        <input type="radio" name="delivery" value="other" id="deliveryOther"> 
+                        <label for="deliveryOther">Other Towns (Mombasa, Kisumu, Nakuru) - <strong>KES 500</strong></label>
+                    </div>
+                </div>
+                <div class="payment-instructions">
+                    <p><i class="fas fa-info-circle"></i> How to pay:</p>
+                    <ol>
+                        <li>Go to M-Pesa menu</li>
+                        <li>Select "Lipa na M-Pesa"</li>
+                        <li>Enter Business No: <strong>123456</strong></li>
+                        <li>Enter Account No: <strong id="accountNumber">GREENLEAF</strong></li>
+                        <li>Enter amount and PIN to complete</li>
+                    </ol>
+                </div>
+                <div class="countdown">
+                    <i class="fas fa-hourglass-half"></i>
+                    Complete payment within: <strong id="countdownTimer">05:00</strong>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-primary" id="confirmPayment" title="Confirm payment">✓ I've Made Payment</button>
+                    <button class="btn-secondary" id="cancelPayment" title="Cancel payment">✗ Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Payment Successful! 🎉</h3>
+            <p>Asante for your order! Tumeipokea na tutaanza kuishughulikia immediately.</p>
+            <div class="order-details">
+                <p>Order #: <strong id="orderNumber">GRN-XXXX</strong></p>
+                <p>Delivery: <strong id="deliveryEstimate">1-2 days</strong></p>
+                <p>Tracking: SMS itatumwa shortly</p>
+            </div>
+            <p class="sheng-note">💚 Ukiwa na swali, contact sisi kwa WhatsApp</p>
+            <button class="btn-primary" id="closeSuccess" title="Continue shopping">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-float" id="whatsappFloat" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <!-- Kenyan Badge -->
+    <div class="kenyan-badge">
+        🇰🇪 100% Kenyan Owned | Tuko For The Culture 💚
+    </div>
+
+    <!-- Cart Notification -->
+    <div id="cartNotification" class="cart-notification">
+        <i class="fas fa-check-circle"></i>
+        <span>Imeingia kwa cart! (Added to cart!)</span>
+    </div>
 
     <!-- Scripts -->
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script src="script.js"></script>
-    
     <script>
-        // Initialize AOS
-        AOS.init({
-            duration: 1000,
-            once: true,
-            offset: 100
-        });
+        AOS.init({ duration: 800, once: true, offset: 100 });
     </script>
 </body>
 </html>

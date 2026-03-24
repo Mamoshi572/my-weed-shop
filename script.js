@@ -1,278 +1,156 @@
-// Add this at the top of your script.js
-document.addEventListener('DOMContentLoaded', function() {
-    // Check if age is verified in this session
-    if (sessionStorage.getItem('age_verified')) {
-        // Hide loading screen immediately
-        hideLoadingScreen();
-    } else {
-        // Show age verification
-        const ageModal = document.getElementById('ageVerification');
-        if (ageModal) {
-            ageModal.style.display = 'flex';
-        }
-    }
-    
-    // Initialize rest of app
-    setTimeout(function() {
-        GreenLeafApp.init();
-    }, 100);
-});
+// ========================================
+// GREENLEAF KE - COMPLETE JAVASCRIPT
+// Kenyan Edition with M-Pesa Integration
+// ========================================
 
-// Updated hideLoadingScreen function
-function hideLoadingScreen() {
-    const loadingScreen = document.getElementById('loadingScreen');
-    if (loadingScreen) {
-        loadingScreen.style.transition = 'opacity 0.3s ease';
-        loadingScreen.style.opacity = '0';
-        setTimeout(() => {
-            loadingScreen.style.display = 'none';
-            // Show all content
-            document.querySelectorAll('body > *:not(.age-modal):not(.navbar)').forEach(el => {
-                el.style.opacity = '1';
-                el.style.transition = 'opacity 0.3s ease';
-            });
-        }, 300);
-    }
-}
-// Main Application Module
+// Main Application
 const GreenLeafApp = (function() {
-    // Cart data structure
-    let cart = JSON.parse(localStorage.getItem('greenleaf_cart')) || [];
-    let currentUser = null;
+    // Cart Management
+    let cart = JSON.parse(localStorage.getItem('greenleaf_cart_ke')) || [];
     
-    // Product database (in a real app, this would come from an API)
+    // Product Database with KES Prices
     const products = [
         {
-            id: 1,
-            name: "Blue Dream",
-            category: "flowers",
-            type: "hybrid",
-            price: 55,
-            rating: 4.8,
-            description: "A sativa-dominant hybrid with sweet berry aroma.",
-            image: "fas fa-cannabis",
-            badge: "Popular",
-            thc: "18-24%",
-            cbd: "0.1%"
+            id: 1, name: "Blue Dream 🌊", category: "flowers", type: "hybrid",
+            price: 5500, rating: 4.8,
+            description: "Sativa-dominant hybrid with sweet berry aroma.",
+            shengDesc: "Hii ni moto! Ukivuta utajua maana ya kuelea.",
+            image: "fas fa-cannabis", badge: "Popular 🔥",
+            thc: "18-24%", cbd: "0.1%"
         },
         {
-            id: 2,
-            name: "OG Kush",
-            category: "flowers",
-            type: "hybrid",
-            price: 60,
-            rating: 4.9,
+            id: 2, name: "OG Kush 💪", category: "flowers", type: "hybrid",
+            price: 6000, rating: 4.9,
             description: "Classic strain with earthy pine and sour lemon scent.",
-            image: "fas fa-leaf",
-            badge: "Premium",
-            thc: "19-26%",
-            cbd: "0.2%"
+            shengDesc: "Kama unataka kusota vibaya, hii ndio solution.",
+            image: "fas fa-leaf", badge: "Premium 👑",
+            thc: "19-26%", cbd: "0.2%"
         },
         {
-            id: 3,
-            name: "Sour Diesel",
-            category: "flowers",
-            type: "sativa",
-            price: 50,
-            rating: 4.7,
+            id: 3, name: "Sour Diesel ⛽", category: "flowers", type: "sativa",
+            price: 5000, rating: 4.7,
             description: "Fast-acting sativa with energizing effects.",
-            image: "fas fa-fire",
-            badge: "Best Seller",
-            thc: "20-25%",
-            cbd: "0.1%"
+            shengDesc: "Unataka kufanya kazi? Hii itakupa moto wa kutosha.",
+            image: "fas fa-fire", badge: "Best Seller 💚",
+            thc: "20-25%", cbd: "0.1%"
         },
         {
-            id: 4,
-            name: "Northern Lights",
-            category: "flowers",
-            type: "indica",
-            price: 65,
-            rating: 4.6,
+            id: 4, name: "Northern Lights 🌙", category: "flowers", type: "indica",
+            price: 6500, rating: 4.6,
             description: "Pure indica with relaxing full-body effects.",
-            image: "fas fa-moon",
-            badge: "Award Winning",
-            thc: "16-21%",
-            cbd: "0.3%"
+            shengDesc: "Umelala vibaya? Hii itakufanya usingizi uwe tamu.",
+            image: "fas fa-moon", badge: "Award Winner 🏆",
+            thc: "16-21%", cbd: "0.3%"
         },
         {
-            id: 5,
-            name: "Gummy Bears",
-            category: "edibles",
-            type: "hybrid",
-            price: 35,
-            rating: 4.5,
+            id: 5, name: "Gummy Bears 🍬", category: "edibles", type: "hybrid",
+            price: 3500, rating: 4.5,
             description: "Mixed fruit flavored gummies, 10mg THC each.",
-            image: "fas fa-cookie-bite",
-            badge: "New",
-            thc: "100mg",
-            cbd: "10mg"
+            shengDesc: "Vitu vya kula kama pipi, but usidanganyike.",
+            image: "fas fa-cookie-bite", badge: "New 🆕",
+            thc: "100mg", cbd: "10mg"
         },
         {
-            id: 6,
-            name: "Live Resin",
-            category: "concentrates",
-            type: "hybrid",
-            price: 70,
-            rating: 4.9,
+            id: 6, name: "Live Resin 💎", category: "concentrates", type: "hybrid",
+            price: 7000, rating: 4.9,
             description: "Full-spectrum extract with rich terpene profile.",
-            image: "fas fa-vial",
-            badge: "Top Shelf",
-            thc: "75-85%",
-            cbd: "1-3%"
+            shengDesc: "Hii ni kwa wale wanajua. High-end kabisa.",
+            image: "fas fa-vial", badge: "Top Shelf ⭐",
+            thc: "75-85%", cbd: "1-3%"
         },
         {
-            id: 7,
-            name: "Glass Pipe",
-            category: "accessories",
-            type: "accessory",
-            price: 45,
-            rating: 4.4,
+            id: 7, name: "Glass Pipe 🎨", category: "accessories", type: "accessory",
+            price: 4500, rating: 4.4,
             description: "Hand-blown glass pipe with intricate design.",
-            image: "fas fa-tools",
-            badge: "Sale",
-            thc: "N/A",
-            cbd: "N/A"
+            shengDesc: "Accessory ya kuvutia. Design iko poa.",
+            image: "fas fa-tools", badge: "Limited",
+            thc: "N/A", cbd: "N/A"
         },
         {
-            id: 8,
-            name: "Vape Cartridge",
-            category: "concentrates",
-            type: "hybrid",
-            price: 55,
-            rating: 4.7,
+            id: 8, name: "Vape Cartridge 💨", category: "concentrates", type: "hybrid",
+            price: 5500, rating: 4.7,
             description: "510-thread cartridge with premium oil.",
-            image: "fas fa-wind",
-            badge: "Disposable",
-            thc: "85-90%",
-            cbd: "0.5%"
+            shengDesc: "Unataka kuvuta bila stress? Hii ndio solution.",
+            image: "fas fa-wind", badge: "Portable 📱",
+            thc: "85-90%", cbd: "0.5%"
+        },
+        {
+            id: 9, name: "Pineapple Express 🍍", category: "flowers", type: "hybrid",
+            price: 5800, rating: 4.8,
+            description: "Tropical flavors with balanced effects.",
+            shengDesc: "Fresh kama mananasi. Utapenda taste.",
+            image: "fas fa-cannabis", badge: "Customer Choice",
+            thc: "18-22%", cbd: "0.2%"
+        },
+        {
+            id: 10, name: "Brownie Bites 🍫", category: "edibles", type: "indica",
+            price: 4000, rating: 4.6,
+            description: "Delicious chocolate brownies, 25mg THC each.",
+            shengDesc: "Unataka kula kitu tamu? Hizi brownies ni moto.",
+            image: "fas fa-cookie-bite", badge: "Yummy 😋",
+            thc: "125mg", cbd: "5mg"
         }
     ];
     
-    // Initialize application
-    function init() {
-        console.log('GreenLeaf App Initialized');
-        
-        // Check age verification
-        if (!localStorage.getItem('age_verified')) {
-            showAgeVerification();
-        } else {
-            hideLoadingScreen();
-        }
-        
-        // Initialize cart
-        updateCartCount();
-        
-        // Initialize event listeners
-        setupEventListeners();
-        
-        // Load products if on products page
-        if (document.querySelector('.products-grid')) {
-            loadProducts();
-            setupFiltering();
-        }
-        
-        // Initialize carousel if exists
-        if (document.querySelector('.testimonial-carousel')) {
-            initCarousel();
-        }
-        
-        // Initialize cart page if exists
-        if (document.querySelector('.cart-items')) {
-            loadCartPage();
-        }
-        
-        // Setup back to top button
-        setupBackToTop();
-        
-        // Setup newsletter form
-        setupNewsletter();
-        
-        // Setup scroll animations
-        setupScrollAnimations();
+    // Helper Functions
+    function formatKES(amount) {
+        return `KES ${amount.toLocaleString()}`;
     }
     
-   // Age verification with sessionStorage instead of localStorage
-function showAgeVerification() {
-    const modal = document.getElementById('ageVerification');
-    if (modal) {
-        // Use sessionStorage which only lasts for the session
-        if (!sessionStorage.getItem('age_verified')) {
-            modal.style.display = 'flex';
-            
-            document.getElementById('confirmAge').addEventListener('click', () => {
-                // Store in sessionStorage instead of localStorage
-                sessionStorage.setItem('age_verified', 'true');
-                hideAgeModal();
-                hideLoadingScreen();
-            });
-            
-            document.getElementById('declineAge').addEventListener('click', () => {
-                // Redirect to a safe page
-                window.location.href = 'https://www.samhsa.gov/';
-            });
-        } else {
-            // Already verified in this session
-            hideAgeModal();
-            hideLoadingScreen();
-        }
+    function getRatingStars(rating) {
+        const full = Math.floor(rating);
+        const half = rating % 1 >= 0.5;
+        let stars = '';
+        for (let i = 0; i < full; i++) stars += '<i class="fas fa-star"></i>';
+        if (half) stars += '<i class="fas fa-star-half-alt"></i>';
+        for (let i = 0; i < 5 - full - (half ? 1 : 0); i++) stars += '<i class="far fa-star"></i>';
+        return stars;
     }
-}
-
-function hideAgeModal() {
-    const modal = document.getElementById('ageVerification');
-    if (modal) {
-        modal.style.opacity = '0';
-        setTimeout(() => {
-            modal.style.display = 'none';
-        }, 300);
-    }
-}
     
-    // Loading screen
-    function hideLoadingScreen() {
-        const loadingScreen = document.getElementById('loadingScreen');
-        if (loadingScreen) {
-            loadingScreen.style.opacity = '0';
-            setTimeout(() => {
-                loadingScreen.style.display = 'none';
-            }, 500);
+    // Cart Functions
+    function saveCart() {
+        localStorage.setItem('greenleaf_cart_ke', JSON.stringify(cart));
+    }
+    
+    function updateCartCount() {
+        const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.querySelectorAll('.cart-count').forEach(el => el.textContent = total);
+    }
+    
+    function getCartTotal() {
+        return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    }
+    
+    function showCartNotification() {
+        const notif = document.getElementById('cartNotification');
+        if (notif) {
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 3000);
         }
     }
     
-    // Cart functionality
     function addToCart(productId, quantity = 1) {
         const product = products.find(p => p.id === productId);
         if (!product) return;
         
-        const existingItem = cart.find(item => item.id === productId);
-        
-        if (existingItem) {
-            existingItem.quantity += quantity;
+        const existing = cart.find(item => item.id === productId);
+        if (existing) {
+            existing.quantity += quantity;
         } else {
-            cart.push({
-                ...product,
-                quantity: quantity
-            });
+            cart.push({ ...product, quantity });
         }
         
         saveCart();
         updateCartCount();
         showCartNotification();
-        
-        // Update cart page if open
-        if (document.querySelector('.cart-items')) {
-            loadCartPage();
-        }
+        if (document.querySelector('.cart-items')) loadCartPage();
     }
     
     function removeFromCart(productId) {
         cart = cart.filter(item => item.id !== productId);
         saveCart();
         updateCartCount();
-        
-        if (document.querySelector('.cart-items')) {
-            loadCartPage();
-        }
+        if (document.querySelector('.cart-items')) loadCartPage();
     }
     
     function updateQuantity(productId, quantity) {
@@ -285,59 +163,19 @@ function hideAgeModal() {
                 saveCart();
             }
         }
-        
-        if (document.querySelector('.cart-items')) {
-            loadCartPage();
-        }
+        if (document.querySelector('.cart-items')) loadCartPage();
     }
     
-    function saveCart() {
-        localStorage.setItem('greenleaf_cart', JSON.stringify(cart));
-    }
-    
-    function getCartTotal() {
-        return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
-    }
-    
-    function updateCartCount() {
-        const countElements = document.querySelectorAll('.cart-count');
-        const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
-        
-        countElements.forEach(el => {
-            el.textContent = totalItems;
-        });
-    }
-    
-    function showCartNotification() {
-        const notification = document.getElementById('cartNotification');
-        if (notification) {
-            notification.classList.add('show');
-            
-            // Auto hide after 3 seconds
-            setTimeout(() => {
-                notification.classList.remove('show');
-            }, 3000);
-            
-            // Close button
-            notification.querySelector('.close-notification').addEventListener('click', () => {
-                notification.classList.remove('show');
-            });
-        }
-    }
-    
-    // Product loading and filtering
+    // Load Products
     function loadProducts(filter = 'all') {
-        const container = document.querySelector('.products-grid');
+        const container = document.getElementById('productsGrid');
         if (!container) return;
         
-        let filteredProducts = products;
+        let filtered = products;
+        if (filter !== 'all') filtered = products.filter(p => p.category === filter);
         
-        if (filter !== 'all') {
-            filteredProducts = products.filter(product => product.category === filter);
-        }
-        
-        container.innerHTML = filteredProducts.map(product => `
-            <div class="product-card" data-category="${product.category}" data-type="${product.type}">
+        container.innerHTML = filtered.map(product => `
+            <div class="product-card" data-category="${product.category}">
                 ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
                 <div class="product-image">
                     <i class="${product.image}"></i>
@@ -345,22 +183,21 @@ function hideAgeModal() {
                 <div class="product-info">
                     <h3 class="product-title">${product.name}</h3>
                     <p class="product-description">${product.description}</p>
+                    <p class="sheng-tagline">💚 "${product.shengDesc}"</p>
                     <div class="product-meta">
                         <div class="product-details">
                             <span class="thc-label">THC: ${product.thc}</span>
                             <span class="cbd-label">CBD: ${product.cbd}</span>
                         </div>
-                        <div class="product-rating">
-                            ${getRatingStars(product.rating)}
-                        </div>
+                        <div class="product-rating">${getRatingStars(product.rating)}</div>
                     </div>
-                    <div class="product-price">$${product.price}</div>
+                    <div class="product-price">${formatKES(product.price)}</div>
                     <div class="product-actions">
                         <button class="add-to-cart" onclick="GreenLeafApp.addToCart(${product.id})">
-                            <i class="fas fa-cart-plus"></i> Add to Cart
+                            <i class="fas fa-cart-plus"></i> Weka Cart
                         </button>
-                        <button class="view-details" onclick="window.location.href='products.html?id=${product.id}'">
-                            <i class="fas fa-eye"></i> Details
+                        <button class="view-details" onclick="viewProduct(${product.id})">
+                            <i class="fas fa-eye"></i> Angalia
                         </button>
                     </div>
                 </div>
@@ -368,354 +205,430 @@ function hideAgeModal() {
         `).join('');
     }
     
-    function getRatingStars(rating) {
-        const fullStars = Math.floor(rating);
-        const halfStar = rating % 1 >= 0.5;
-        const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
-        
-        let stars = '';
-        
-        for (let i = 0; i < fullStars; i++) {
-            stars += '<i class="fas fa-star"></i>';
-        }
-        
-        if (halfStar) {
-            stars += '<i class="fas fa-star-half-alt"></i>';
-        }
-        
-        for (let i = 0; i < emptyStars; i++) {
-            stars += '<i class="far fa-star"></i>';
-        }
-        
-        return stars;
-    }
-    
-    function setupFiltering() {
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        
-        filterButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                // Remove active class from all buttons
-                filterButtons.forEach(btn => btn.classList.remove('active'));
-                
-                // Add active class to clicked button
-                button.classList.add('active');
-                
-                // Load filtered products
-                const filter = button.getAttribute('data-filter');
-                loadProducts(filter);
-            });
-        });
-    }
-    
-    // Testimonial carousel
-    function initCarousel() {
-        const track = document.querySelector('.testimonial-track');
-        const slides = document.querySelectorAll('.testimonial-slide');
-        const dots = document.querySelectorAll('.dot');
-        const prevBtn = document.querySelector('.prev-btn');
-        const nextBtn = document.querySelector('.next-btn');
-        
-        let currentSlide = 0;
-        const totalSlides = slides.length;
-        
-        function goToSlide(index) {
-            if (index < 0) index = totalSlides - 1;
-            if (index >= totalSlides) index = 0;
-            
-            currentSlide = index;
-            track.style.transform = `translateX(-${currentSlide * 100}%)`;
-            
-            // Update dots
-            dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === currentSlide);
-            });
-            
-            // Update slides
-            slides.forEach((slide, i) => {
-                slide.classList.toggle('active', i === currentSlide);
-            });
-        }
-        
-        if (prevBtn) {
-            prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
-        }
-        
-        if (nextBtn) {
-            nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
-        }
-        
-        dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => goToSlide(index));
-        });
-        
-        // Auto slide every 5 seconds
-        setInterval(() => goToSlide(currentSlide + 1), 5000);
-    }
-    
-    // Cart page
+    // Load Cart Page
     function loadCartPage() {
         const container = document.querySelector('.cart-items');
-        const summaryContainer = document.querySelector('.cart-summary');
-        
-        if (!container || !summaryContainer) return;
+        const summary = document.querySelector('.cart-summary');
+        if (!container || !summary) return;
         
         if (cart.length === 0) {
             container.innerHTML = `
                 <div class="empty-cart">
                     <i class="fas fa-shopping-cart"></i>
-                    <h3>Your cart is empty</h3>
-                    <p>Add some products to get started!</p>
-                    <a href="products.html" class="btn">Browse Products</a>
+                    <h3>Cart yako iko empty 😢</h3>
+                    <p>Weka bidhaa kwanza ndo uanze!</p>
+                    <a href="products.html" class="btn-primary">Nunua Sasa</a>
                 </div>
             `;
             return;
         }
         
-        // Render cart items
         container.innerHTML = cart.map(item => `
-            <div class="cart-item" data-id="${item.id}">
-                <div class="cart-item-image">
-                    <i class="${item.image}"></i>
-                </div>
+            <div class="cart-item">
                 <div class="cart-item-info">
                     <h4>${item.name}</h4>
                     <p>${item.description}</p>
-                    <div class="cart-item-price">$${item.price}</div>
+                    <div class="cart-item-price">${formatKES(item.price)}</div>
                 </div>
                 <div class="quantity-controls">
-                    <button class="quantity-btn minus" onclick="GreenLeafApp.updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
-                    <span class="quantity">${item.quantity}</span>
-                    <button class="quantity-btn plus" onclick="GreenLeafApp.updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                    <button onclick="GreenLeafApp.updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="GreenLeafApp.updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
                 </div>
-                <div class="cart-item-total">
-                    $${(item.price * item.quantity).toFixed(2)}
-                </div>
+                <div class="cart-item-total">${formatKES(item.price * item.quantity)}</div>
                 <button class="remove-item" onclick="GreenLeafApp.removeFromCart(${item.id})">
                     <i class="fas fa-trash"></i>
                 </button>
             </div>
         `).join('');
         
-        // Render summary
         const subtotal = getCartTotal();
-        const tax = subtotal * 0.1; // 10% tax
-        const shipping = subtotal > 100 ? 0 : 15;
+        const tax = subtotal * 0.1;
+        const shipping = getDeliveryFee();
         const total = subtotal + tax + shipping;
         
-        summaryContainer.innerHTML = `
-            <h3>Order Summary</h3>
-            <div class="summary-item">
-                <span>Subtotal</span>
-                <span>$${subtotal.toFixed(2)}</span>
-            </div>
-            <div class="summary-item">
-                <span>Tax (10%)</span>
-                <span>$${tax.toFixed(2)}</span>
-            </div>
-            <div class="summary-item">
-                <span>Shipping</span>
-                <span>${shipping === 0 ? 'FREE' : '$' + shipping.toFixed(2)}</span>
-            </div>
-            <div class="summary-item summary-total">
-                <span>Total</span>
-                <span>$${total.toFixed(2)}</span>
-            </div>
-            <button class="btn checkout-btn" onclick="checkout()">
-                <i class="fas fa-lock"></i> Proceed to Checkout
-            </button>
-            <p class="cart-note">Free shipping on orders over $100</p>
+        summary.innerHTML = `
+            <h3>Order Summary 🧾</h3>
+            <div class="summary-item"><span>Subtotal</span><span>${formatKES(subtotal)}</span></div>
+            <div class="summary-item"><span>Tax (10%)</span><span>${formatKES(tax)}</span></div>
+            <div class="summary-item"><span>Shipping 🚚</span><span>${shipping === 0 ? 'FREE' : formatKES(shipping)}</span></div>
+            <div class="summary-total"><span>Total 💰</span><span>${formatKES(total)}</span></div>
+            <button class="btn-primary" onclick="GreenLeafApp.checkout()">Checkout Sasa</button>
+            <p class="cart-note">💚 Free shipping on orders over KES 10,000</p>
         `;
     }
     
-    // Checkout simulation
+    function getDeliveryFee() {
+        const selected = document.querySelector('input[name="delivery"]:checked');
+        return selected && selected.value === 'other' ? 500 : 0;
+    }
+    
+    // M-Pesa Integration
+    let countdownInterval;
+    let currentOrderNumber;
+    let currentAmount;
+    
     function checkout() {
         if (cart.length === 0) {
-            alert('Your cart is empty!');
+            alert('Cart yako iko empty! Weka bidhaa kwanza.');
             return;
         }
         
-        // In a real app, this would redirect to a payment processor
-        alert('Checkout functionality would be implemented with a payment gateway like Stripe.');
-        console.log('Checkout process started:', cart);
+        const subtotal = getCartTotal();
+        const tax = subtotal * 0.1;
+        const shipping = getDeliveryFee();
+        const total = subtotal + tax + shipping;
+        currentAmount = total;
+        
+        showMpesaModal(total);
     }
     
-    // Back to top functionality
-    function setupBackToTop() {
-        const backToTopBtn = document.getElementById('backToTop');
+    function showMpesaModal(amount) {
+        const modal = document.getElementById('mpesaModal');
+        const amountDisplay = document.getElementById('mpesaAmount');
+        const accountSpan = document.getElementById('accountNumber');
         
-        if (backToTopBtn) {
-            window.addEventListener('scroll', () => {
-                if (window.pageYOffset > 300) {
-                    backToTopBtn.classList.add('visible');
-                } else {
-                    backToTopBtn.classList.remove('visible');
-                }
-            });
+        currentOrderNumber = 'GLK' + Date.now().toString().slice(-8);
+        accountSpan.textContent = currentOrderNumber;
+        amountDisplay.textContent = formatKES(amount);
+        
+        modal.classList.add('active');
+        startCountdown(300);
+    }
+    
+    function startCountdown(seconds) {
+        const timer = document.getElementById('countdownTimer');
+        if (countdownInterval) clearInterval(countdownInterval);
+        
+        countdownInterval = setInterval(() => {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            timer.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
             
-            backToTopBtn.addEventListener('click', () => {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            });
+            if (seconds <= 0) {
+                clearInterval(countdownInterval);
+                cancelPayment();
+            }
+            seconds--;
+        }, 1000);
+    }
+    
+    function confirmPayment() {
+        const mpesaNumber = document.getElementById('mpesaNumber').value;
+        const mpesaRegex = /^(07|01)\d{8}$/;
+        
+        if (!mpesaRegex.test(mpesaNumber)) {
+            alert('Tafadhali ingiza namba sahihi ya M-Pesa (e.g., 0712345678)');
+            return;
+        }
+        
+        // Simulate payment processing
+        const loading = document.createElement('div');
+        loading.className = 'loading-overlay';
+        loading.innerHTML = '<div><i class="fas fa-spinner fa-pulse fa-3x"></i><p>Processing payment... Inangojea M-Pesa confirmation</p></div>';
+        document.body.appendChild(loading);
+        
+        setTimeout(() => {
+            loading.remove();
+            document.getElementById('mpesaModal').classList.remove('active');
+            clearInterval(countdownInterval);
+            showSuccessModal();
+            
+            // Clear cart
+            cart = [];
+            saveCart();
+            updateCartCount();
+        }, 2000);
+    }
+    
+    function showSuccessModal() {
+        const modal = document.getElementById('successModal');
+        const orderSpan = document.getElementById('orderNumber');
+        const deliverySpan = document.getElementById('deliveryEstimate');
+        const selected = document.querySelector('input[name="delivery"]:checked');
+        const isNairobi = selected && selected.value === 'nairobi';
+        
+        orderSpan.textContent = currentOrderNumber;
+        deliverySpan.textContent = isNairobi ? '1-2 days' : '3-5 days';
+        
+        modal.classList.add('active');
+    }
+    
+    function cancelPayment() {
+        if (confirm('Cancel payment? Cart yako itasave.')) {
+            document.getElementById('mpesaModal').classList.remove('active');
+            if (countdownInterval) clearInterval(countdownInterval);
         }
     }
     
-    // Newsletter subscription
-    function setupNewsletter() {
-        const form = document.getElementById('newsletterForm');
-        const successMsg = document.getElementById('newsletterSuccess');
-        
-        if (form) {
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                
-                const email = form.querySelector('input[type="email"]').value;
-                const consent = form.querySelector('input[type="checkbox"]').checked;
-                
-                if (!consent) {
-                    alert('You must agree to receive emails (and be 21+) to subscribe.');
-                    return;
-                }
-                
-                // In a real app, you would send this to a server
-                console.log('Newsletter subscription:', email);
-                
-                // Show success message
-                if (successMsg) {
-                    successMsg.style.display = 'block';
-                    form.style.display = 'none';
-                    
-                    // Reset form after 5 seconds
-                    setTimeout(() => {
-                        successMsg.style.display = 'none';
-                        form.style.display = 'block';
-                        form.reset();
-                    }, 5000);
-                }
-            });
-        }
-    }
-    
-    // Scroll animations
-    function setupScrollAnimations() {
-        // Add scroll-triggered animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animated');
-                }
-            });
-        }, observerOptions);
-        
-        // Observe elements for scroll animations
-        document.querySelectorAll('.product-card, .strain-type, .testimonial-slide').forEach(el => {
-            observer.observe(el);
-        });
-    }
-    
-    // Setup all event listeners
+    // Event Listeners
     function setupEventListeners() {
-        // Mobile menu toggle
+        // Mobile menu
         const menuToggle = document.getElementById('menuToggle');
         const navLinks = document.getElementById('navLinks');
-        
         if (menuToggle && navLinks) {
-            menuToggle.addEventListener('click', () => {
-                navLinks.classList.toggle('active');
-                menuToggle.querySelector('i').classList.toggle('fa-bars');
-                menuToggle.querySelector('i').classList.toggle('fa-times');
-            });
+            menuToggle.onclick = () => navLinks.classList.toggle('active');
         }
         
-        // Search toggle
+        // Search
         const searchToggle = document.getElementById('searchToggle');
         const searchBox = document.getElementById('searchBox');
-        
         if (searchToggle && searchBox) {
-            searchToggle.addEventListener('click', () => {
-                searchBox.classList.toggle('active');
-            });
-            
-            // Close search when clicking outside
-            document.addEventListener('click', (e) => {
-                if (!searchToggle.contains(e.target) && !searchBox.contains(e.target)) {
-                    searchBox.classList.remove('active');
-                }
-            });
+            searchToggle.onclick = () => searchBox.classList.toggle('active');
+            document.getElementById('searchCloseBtn')?.onclick = () => searchBox.classList.remove('active');
         }
         
-        // Product search
-        const searchInput = document.getElementById('searchInput');
-        if (searchInput) {
-            searchInput.addEventListener('input', (e) => {
-                const searchTerm = e.target.value.toLowerCase();
-                console.log('Searching for:', searchTerm);
-                // In a full implementation, this would filter products
-            });
-        }
-        
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    targetElement.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
+        // Filters
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                loadProducts(btn.dataset.filter);
+            };
         });
+        
+        // Back to top
+        const backBtn = document.getElementById('backToTop');
+        if (backBtn) {
+            window.onscroll = () => {
+                backBtn.classList.toggle('visible', window.scrollY > 300);
+            };
+            backBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Newsletter
+        const newsletterForm = document.getElementById('newsletterForm');
+        if (newsletterForm) {
+            newsletterForm.onsubmit = (e) => {
+                e.preventDefault();
+                const success = document.getElementById('newsletterSuccess');
+                success.style.display = 'block';
+                newsletterForm.reset();
+                setTimeout(() => success.style.display = 'none', 5000);
+            };
+        }
+        
+        // M-Pesa modals
+        document.getElementById('confirmPayment')?.addEventListener('click', confirmPayment);
+        document.getElementById('cancelPayment')?.addEventListener('click', cancelPayment);
+        document.getElementById('closeSuccess')?.addEventListener('click', () => {
+            document.getElementById('successModal').classList.remove('active');
+            window.location.href = 'products.html';
+        });
+        
+        // Close modals on X click
+        document.querySelectorAll('.modal-close').forEach(btn => {
+            btn.onclick = () => btn.closest('.modal').classList.remove('active');
+        });
+        
+        // Delivery option selection
+        document.querySelectorAll('.delivery-option').forEach(opt => {
+            opt.onclick = function() {
+                document.querySelectorAll('.delivery-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                const radio = this.querySelector('input');
+                if (radio) radio.checked = true;
+            };
+        });
+        
+        // WhatsApp
+        const whatsappBtn = document.getElementById('whatsappFloat');
+        if (whatsappBtn) {
+            whatsappBtn.onclick = () => {
+                window.open('https://wa.me/254700123456?text=Hujambo!%20I%20need%20help%20with%20an%20order%20from%20GreenLeaf%20KE.', '_blank');
+            };
+        }
+        
+        // Age verification
+        const ageModal = document.getElementById('ageVerification');
+        if (ageModal && !sessionStorage.getItem('age_verified')) {
+            ageModal.style.display = 'flex';
+            document.getElementById('confirmAge').onclick = () => {
+                sessionStorage.setItem('age_verified', 'true');
+                ageModal.style.opacity = '0';
+                setTimeout(() => {
+                    ageModal.style.display = 'none';
+                    hideLoadingScreen();
+                }, 300);
+            };
+            document.getElementById('declineAge').onclick = () => {
+                window.location.href = 'https://www.samhsa.gov/';
+            };
+        } else if (ageModal) {
+            ageModal.style.display = 'none';
+            hideLoadingScreen();
+        }
+        
+        // Carousel
+        initCarousel();
     }
-    // Add this to hide loading screen properly
-function hideLoadingScreen() {
-    const loadingScreen = document.getElementById('loadingScreen');
-    if (loadingScreen) {
-        loadingScreen.style.opacity = '0';
-        setTimeout(() => {
-            loadingScreen.style.display = 'none';
-            document.body.classList.add('loaded');
-        }, 500);
-    }
-}
-
-// Initialize on DOMContentLoaded
-document.addEventListener('DOMContentLoaded', function() {
-    // Show age verification if needed
-    showAgeVerification();
     
-    // If already verified, hide loading immediately
-    if (sessionStorage.getItem('age_verified')) {
-        hideLoadingScreen();
+    function hideLoadingScreen() {
+        const loading = document.getElementById('loadingScreen');
+        if (loading) {
+            loading.style.opacity = '0';
+            setTimeout(() => {
+                loading.style.display = 'none';
+                document.body.classList.add('loaded');
+            }, 500);
+        }
     }
     
-    // Rest of your initialization...
-    GreenLeafApp.init();
-});
+    function initCarousel() {
+        const track = document.getElementById('testimonialTrack');
+        const slides = document.querySelectorAll('.testimonial-card');
+        const prev = document.querySelector('.carousel-btn.prev');
+        const next = document.querySelector('.carousel-btn.next');
+        const dotsContainer = document.getElementById('carouselDots');
+        
+        if (!track || slides.length === 0) return;
+        
+        let current = 0;
+        const total = slides.length;
+        
+        // Create dots
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < total; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+        
+        function goToSlide(index) {
+            current = (index + total) % total;
+            track.style.transform = `translateX(-${current * 100}%)`;
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === current);
+            });
+        }
+        
+        if (prev) prev.onclick = () => goToSlide(current - 1);
+        if (next) next.onclick = () => goToSlide(current + 1);
+        
+        setInterval(() => goToSlide(current + 1), 5000);
+    }
+    
+    function viewProduct(id) {
+        window.location.href = `products.html?id=${id}`;
+    }
+    
+    // Initialize
+    function init() {
+        console.log('🇰🇪 GreenLeaf KE - Kenyan Edition Loaded!');
+        updateCartCount();
+        setupEventListeners();
+        
+        if (document.getElementById('productsGrid')) {
+            loadProducts('all');
+        }
+        if (document.querySelector('.cart-items')) {
+            loadCartPage();
+        }
+        
+        // Add CSS for loading overlay
+        const style = document.createElement('style');
+        style.textContent = `
+            .loading-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.9);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 10002;
+                color: white;
+                text-align: center;
+            }
+            .loading-overlay div {
+                background: var(--bg-card);
+                padding: 40px;
+                border-radius: 20px;
+            }
+            .loading-overlay i {
+                font-size: 3rem;
+                margin-bottom: 20px;
+                color: var(--lime-500);
+            }
+            .cart-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px 0;
+                border-bottom: 1px solid rgba(139,92,246,0.2);
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            .cart-item-info {
+                flex: 2;
+            }
+            .quantity-controls {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            .quantity-controls button {
+                width: 30px;
+                height: 30px;
+                background: var(--bg-dark);
+                border: 1px solid rgba(139,92,246,0.3);
+                border-radius: 6px;
+                color: white;
+                cursor: pointer;
+            }
+            .remove-item {
+                background: none;
+                border: none;
+                color: var(--coral-500);
+                font-size: 1.2rem;
+                cursor: pointer;
+            }
+            .summary-item, .summary-total {
+                display: flex;
+                justify-content: space-between;
+                padding: 12px 0;
+                border-bottom: 1px solid rgba(139,92,246,0.2);
+            }
+            .summary-total {
+                font-size: 1.2rem;
+                font-weight: bold;
+                border-bottom: none;
+                margin-top: 12px;
+            }
+            .cart-note {
+                margin-top: 16px;
+                font-size: 0.8rem;
+                color: var(--text-muted);
+                text-align: center;
+            }
+            .empty-cart {
+                text-align: center;
+                padding: 60px 20px;
+            }
+            .empty-cart i {
+                font-size: 4rem;
+                color: var(--text-muted);
+                margin-bottom: 20px;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+    
     // Public API
     return {
-        init: init,
-        addToCart: addToCart,
-        removeFromCart: removeFromCart,
-        updateQuantity: updateQuantity,
-        getCartTotal: getCartTotal,
-        updateCartCount: updateCartCount,
-        products: products,
-        cart: () => cart
+        init,
+        addToCart,
+        removeFromCart,
+        updateQuantity,
+        checkout,
+        getCartTotal,
+        updateCartCount,
+        products
     };
 })();
 
-// Initialize app when DOM is loaded
+// Initialize on DOM Load
 document.addEventListener('DOMContentLoaded', GreenLeafApp.init);
